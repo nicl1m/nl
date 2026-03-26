@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EO Growth Diagnostic — Executive Edition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --ink-mid: #555;
+    --ink-light: #999;
+    --ink-faint: #e8e4df;
+    --cream: #faf8f5;
+    --white: #ffffff;
+    --purple: #4a3f8f;
+    --purple-light: #eeecfb;
+    --teal: #0f6e56;
+    --teal-light: #e1f5ee;
+    --coral: #a03820;
+    --coral-light: #faece7;
+    --amber: #8a5210;
+    --amber-light: #faeeda;
+    --blue: #1a5a9a;
+    --blue-light: #e6f1fb;
+    --green-ok: #0f6e56;
+    --red-warn: #a03820;
+    --radius: 10px;
+    --radius-sm: 6px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .page-shell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2rem;
+    border-bottom: 1px solid var(--ink-faint);
+    background: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 17px;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+
+  .logo span { color: var(--purple); }
+
+  .progress-container {
+    flex: 1;
+    max-width: 320px;
+    margin: 0 2rem;
+  }
+
+  .progress-track {
+    height: 3px;
+    background: var(--ink-faint);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--purple);
+    border-radius: 2px;
+    transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  .progress-label {
+    font-size: 11px;
+    color: var(--ink-light);
+    margin-top: 4px;
+    letter-spacing: 0.04em;
+  }
+
+  .part-tag {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+  }
+
+  .main {
+    flex: 1;
+    max-width: 720px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 3rem 2rem 6rem;
+  }
+
+  .section-intro {
+    margin-bottom: 2.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--ink-faint);
+  }
+
+  .section-intro h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+    color: var(--ink);
+  }
+
+  .section-intro p {
+    font-size: 14px;
+    color: var(--ink-mid);
+    line-height: 1.6;
+  }
+
+  .part-stripe {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .stripe-purple { background: var(--purple-light); color: var(--purple); }
+  .stripe-teal { background: var(--teal-light); color: var(--teal); }
+  .stripe-coral { background: var(--coral-light); color: var(--coral); }
+  .stripe-amber { background: var(--amber-light); color: var(--amber); }
+  .stripe-blue { background: var(--blue-light); color: var(--blue); }
+
+  .q-block {
+    margin-bottom: 2.5rem;
+  }
+
+  .q-number {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--ink-light);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .q-text {
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1.5;
+    margin-bottom: 6px;
+  }
+
+  .q-sub {
+    font-size: 13px;
+    color: var(--ink-light);
+    margin-bottom: 14px;
+    font-style: italic;
+  }
+
+  .pair-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .pair-btn {
+    padding: 14px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.4;
+    border: 1px solid var(--ink-faint);
+    border-radius: var(--radius);
+    background: var(--white);
+    color: var(--ink-mid);
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.18s ease;
+  }
+
+  .pair-btn:hover {
+    border-color: var(--purple);
+    color: var(--ink);
+    background: var(--purple-light);
+  }
+
+  .pair-btn.selected {
+    border-color: var(--purple);
+    background: var(--purple-light);
+    color: var(--purple);
+    font-weight: 500;
+  }
+
+  .scale-wrap { }
+
+  .scale-row {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+
+  .scale-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--ink-faint);
+    background: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink-mid);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .scale-btn:hover {
+    border-color: var(--purple);
+    color: var(--purple);
+    background: var(--purple-light);
+  }
+
+  .scale-btn.selected {
+    background: var(--purple);
+    border-color: var(--purple);
+    color: white;
+  }
+
+  .scale-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+    font-size: 11px;
+    color: var(--ink-light);
+  }
+
+  textarea {
+    width: 100%;
+    min-height: 100px;
+    padding: 14px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--white);
+    border: 1px solid var(--ink-faint);
+    border-radius: var(--radius);
+    resize: vertical;
+    transition: border-color 0.15s;
+    outline: none;
+  }
+
+  textarea:focus {
+    border-color: var(--purple);
+  }
+
+  textarea::placeholder { color: var(--ink-light); font-style: italic; }
+
+  .alloc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .alloc-col-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    margin-bottom: 12px;
+  }
+
+  .alloc-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .alloc-domain {
+    font-size: 13px;
+    color: var(--ink-mid);
+    flex: 1;
+  }
+
+  .alloc-input {
+    width: 64px;
+    padding: 8px 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+    border: 1px solid var(--ink-faint);
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    color: var(--ink);
+    outline: none;
+  }
+
+  .alloc-input:focus { border-color: var(--purple); }
+
+  .alloc-total {
+    font-size: 13px;
+    font-weight: 500;
+    padding-top: 8px;
+    border-top: 1px solid var(--ink-faint);
+    margin-top: 4px;
+  }
+
+  .radio-group { display: flex; flex-direction: column; gap: 10px; }
+
+  .radio-opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 1px solid var(--ink-faint);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    background: var(--white);
+  }
+
+  .radio-opt:hover { border-color: var(--purple); background: var(--purple-light); }
+
+  .radio-opt.selected {
+    border-color: var(--purple);
+    background: var(--purple-light);
+  }
+
+  .radio-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid var(--ink-faint);
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.15s;
+  }
+
+  .radio-opt.selected .radio-dot {
+    border-color: var(--purple);
+    background: var(--purple);
+  }
+
+  .radio-dot-inner {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: white;
+    opacity: 0;
+  }
+
+  .radio-opt.selected .radio-dot-inner { opacity: 1; }
+
+  .radio-text { font-size: 14px; color: var(--ink-mid); line-height: 1.5; }
+  .radio-opt.selected .radio-text { color: var(--purple); font-weight: 500; }
+
+  .nav-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--white);
+    border-top: 1px solid var(--ink-faint);
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 100;
+  }
+
+  .btn {
+    padding: 12px 28px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    border: 1px solid transparent;
+  }
+
+  .btn-primary {
+    background: var(--purple);
+    color: white;
+    border-color: var(--purple);
+  }
+
+  .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+  .btn-primary:active { transform: translateY(0); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink-mid);
+    border-color: var(--ink-faint);
+  }
+
+  .btn-ghost:hover { background: var(--ink-faint); color: var(--ink); }
+
+  .nav-center {
+    font-size: 12px;
+    color: var(--ink-light);
+    letter-spacing: 0.04em;
+  }
+
+  .intro-hero {
+    padding: 3rem 0 2rem;
+  }
+
+  .intro-hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 42px;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 0.75rem;
+  }
+
+  .intro-hero h1 em {
+    font-style: italic;
+    color: var(--purple);
+  }
+
+  .intro-subtitle {
+    font-size: 15px;
+    color: var(--ink-mid);
+    margin-bottom: 2.5rem;
+    max-width: 520px;
+    line-height: 1.7;
+  }
+
+  .intro-warning {
+    padding: 20px 24px;
+    background: var(--white);
+    border: 1px solid var(--ink-faint);
+    border-left: 4px solid var(--purple);
+    border-radius: var(--radius);
+    margin-bottom: 2.5rem;
+  }
+
+  .intro-warning p {
+    font-size: 14px;
+    color: var(--ink-mid);
+    line-height: 1.7;
+    font-style: italic;
+  }
+
+  .form-field-group { margin-bottom: 1.5rem; }
+
+  .field-label {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  input[type="text"] {
+    width: 100%;
+    padding: 12px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--ink);
+    background: var(--white);
+    border: 1px solid var(--ink-faint);
+    border-radius: var(--radius);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  input[type="text"]:focus { border-color: var(--purple); }
+
+  select {
+    width: 100%;
+    padding: 12px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    background: var(--white);
+    border: 1px solid var(--ink-faint);
+    border-radius: var(--radius);
+    outline: none;
+    appearance: none;
+    cursor: pointer;
+  }
+
+  select:focus { border-color: var(--purple); }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--ink-faint);
+    margin: 2rem 0;
+  }
+
+  .result-section { margin-bottom: 2.5rem; }
+
+  .result-section h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    font-weight: 400;
+    margin-bottom: 1rem;
+    letter-spacing: -0.01em;
+  }
+
+  .archetype-card {
+    background: var(--white);
+    border: 1px solid var(--ink-faint);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .archetype-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1rem; }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+
+  .archetype-desc {
+    font-size: 14px;
+    color: var(--ink-mid);
+    line-height: 1.65;
+    border-top: 1px solid var(--ink-faint);
+    padding-top: 1rem;
+    margin-top: 1rem;
+  }
+
+  .score-card {
+    background: var(--white);
+    border: 1px solid var(--ink-faint);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+  }
+
+  .score-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .score-dim {
+    font-size: 13px;
+    color: var(--ink-mid);
+    width: 110px;
+    flex-shrink: 0;
+  }
+
+  .score-track {
+    flex: 1;
+    height: 6px;
+    background: var(--ink-faint);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .score-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: var(--purple);
+    transition: width 0.8s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  .score-val {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    width: 24px;
+    text-align: right;
+  }
+
+  .tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 1rem; }
+
+  .tag {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .signal-card {
+    background: var(--white);
+    border: 1px solid var(--ink-faint);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+  }
+
+  .signal-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1rem; }
+
+  .chip {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .signal-note {
+    font-size: 14px;
+    color: var(--ink-mid);
+    line-height: 1.65;
+    font-style: italic;
+    border-top: 1px solid var(--ink-faint);
+    padding-top: 1rem;
+    margin-top: 1rem;
+  }
+
+  .copy-card {
+    background: var(--white);
+    border: 1px solid var(--ink-faint);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+  }
+
+  .copy-card p {
+    font-size: 14px;
+    color: var(--ink-mid);
+    margin-bottom: 1rem;
+    line-height: 1.6;
+  }
+
+  .copy-btn {
+    width: 100%;
+    padding: 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    background: var(--ink);
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: opacity 0.15s;
+    letter-spacing: 0.02em;
+  }
+
+  .copy-btn:hover { opacity: 0.85; }
+
+  .result-hero {
+    padding: 2rem 0 1.5rem;
+    border-bottom: 1px solid var(--ink-faint);
+    margin-bottom: 2.5rem;
+  }
+
+  .result-hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 34px;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 0.5rem;
+  }
+
+  .result-meta {
+    font-size: 13px;
+    color: var(--ink-light);
+  }
+
+  @media (max-width: 600px) {
+    .main { padding: 2rem 1.25rem 5rem; }
+    .top-bar { padding: 1rem 1.25rem; }
+    .nav-bar { padding: 1rem 1.25rem; }
+    .pair-grid { grid-template-columns: 1fr; }
+    .alloc-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+    .two-col { grid-template-columns: 1fr; }
+    .intro-hero h1 { font-size: 30px; }
+    .progress-container { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page-shell">
+
+  <div class="top-bar">
+    <div class="logo">EO <span>Growth</span> Diagnostic</div>
+    <div class="progress-container">
+      <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+      <div class="progress-label" id="progressLabel">Not started</div>
+    </div>
+    <div class="part-tag" id="partTag">Executive Edition</div>
+  </div>
+
+  <div class="main" id="main"></div>
+
+  <div class="nav-bar" id="navBar"></div>
+
+</div>
+
+<script>
+const PARTS = [
+  { id:'intro' },
+  {
+    id:'p1', label:'Part I', title:'Character Architecture',
+    color:'purple', stripe:'stripe-purple',
+    subtitle:'Forced choice. No right answers. Pick the one that feels most like you at your natural best — not who you think you should be.',
+    questions:[
+      {id:'q1',type:'pair',text:'When a new opportunity appears, your instinct is to:',a:'Map the strategy and risk before moving',b:'Call people and start building momentum immediately'},
+      {id:'q2',type:'pair',text:'You are most alive in your business when you are:',a:'Creating something that did not exist before',b:'Making an existing system work better than anyone thought possible'},
+      {id:'q3',type:'pair',text:'Under real pressure, you naturally become:',a:'More analytical and deliberate',b:'More decisive and action-oriented'},
+      {id:'q4',type:'pair',text:'The work that makes time disappear for you is:',a:'Solving a complex problem alone',b:'Being in a high-stakes room where the energy is real'},
+      {id:'q5',type:'pair',text:'Your relationship with rules and convention is:',a:'I respect them — they exist for good reasons',b:'I treat them as starting points to be rethought'},
+      {id:'q6',type:'pair',text:'When you think about your legacy, you most want to be remembered for:',a:'What you built',b:'The people you developed and elevated'},
+      {id:'q7',type:'pair',text:'The thing that frustrates you most in others is:',a:'Lack of follow-through and accountability',b:'Lack of imagination and ambition'},
+      {id:'q8',type:'pair',text:'Your natural mode of influence is:',a:'Through clarity — people follow the logic',b:'Through energy — people follow how you make them feel'},
+      {id:'q9',type:'pair',text:'When honest with yourself, the thing that slows your business most is:',a:'Execution — ideas and strategy are not the problem',b:'Strategy — you work hard but not always on the right things'},
+      {id:'q10',type:'pair',text:'You would rather:',a:'Have a small team of exceptional people who challenge you',b:'Lead a larger organisation with real institutional weight'},
+      {id:'q11',type:'pair',text:'If you had to choose your primary identity:',a:'Entrepreneur — the act of creation is the point',b:'Business owner — building something durable and valuable is the point'},
+      {id:'q12',type:'pair',text:'The version of yourself you most want to become in the next decade is:',a:'The person who built something remarkable',b:'The person who lived remarkably while building'},
+    ]
+  },
+  {
+    id:'p2', label:'Part II', title:'The Commercial Engine',
+    color:'teal', stripe:'stripe-teal',
+    subtitle:'Rate 1–10. Use 1 if it is genuinely broken. Use 10 only if you would stake money on it.',
+    questions:[
+      {id:'q13',type:'scale',text:'Quality of your current sales pipeline — not the volume, the quality.',sub:'1 = mostly noise and hope · 10 = qualified, predictable, high-conversion'},
+      {id:'q14',type:'scale',text:'Your sales process — does it work regardless of who runs it?',sub:'1 = entirely dependent on me · 10 = documented, repeatable, trainable'},
+      {id:'q15',type:'scale',text:'Ability to create urgency in a buyer without discounting.'},
+      {id:'q15o',type:'open',text:'You have closed deals you should not have taken and lost deals you should have won. What is the real pattern?'},
+      {id:'q16',type:'scale',text:'Clarity of your market positioning.',sub:'1 = fewer than 3 of 10 strangers would understand who you serve · 10 = all 10 would'},
+      {id:'q17',type:'scale',text:'Ability to generate demand — not manage inbound, but actively create it.'},
+      {id:'q18',type:'scale',text:'Brand coherence — does what you promise match what you consistently deliver?'},
+      {id:'q18o',type:'open',text:'What does your marketing say you are — and what would your best customers actually say you are? Is there a gap?'},
+      {id:'q19',type:'scale',text:'Genuine differentiation of your core offering — not in your mind, in your customer\'s mind.'},
+      {id:'q20',type:'scale',text:'Innovation velocity — are you building the next version while selling the current one?'},
+      {id:'q21',type:'scale',text:'Product-market fit conviction. Not hope — conviction. Do customers pull, or do you push?'},
+      {id:'q21o',type:'open',text:'If a funded competitor appeared tomorrow with your exact product, what is the one thing they could not replicate? If the answer took more than 10 seconds, that is your diagnosis.'},
+      {id:'q22',type:'scale',text:'Operational scalability — if revenue doubled in 12 months, would delivery hold or collapse?'},
+      {id:'q23',type:'scale',text:'Team capability independent of you — can this business perform at 90% without your daily presence?'},
+      {id:'q24',type:'scale',text:'Systems maturity — documented, owned by named individuals, reviewed regularly.'},
+      {id:'q24o',type:'open',text:'What is the single operational failure that keeps recurring? Not the symptom — the root cause. Why has it not been permanently fixed?'},
+      {id:'q25',type:'scale',text:'Quality of customer relationships — depth of genuine partnership, not satisfaction scores.'},
+      {id:'q26',type:'scale',text:'Churn rate — not versus your target, versus best-in-class in your industry.'},
+      {id:'q27',type:'scale',text:'Ability to expand revenue within existing customers through upsell or cross-sell.'},
+      {id:'q27o',type:'open',text:'Why do customers actually leave? Not what they say when they leave — the real reason.'},
+      {id:'q28',type:'scale',text:'Understanding of your competitive landscape, including the threat you are not taking seriously enough.'},
+      {id:'q29',type:'scale',text:'Pricing power — can you raise prices 15% without meaningful customer loss?'},
+      {id:'q30',type:'scale',text:'Sustainability of your competitive advantage over a 5-year window.'},
+      {id:'q30o',type:'open',text:'Name the competitor you genuinely respect and are quietly threatened by. What do they do better — and what would it take to close that gap?'},
+      {id:'q31',type:'scale',text:'Gross margin relative to best-in-class in your industry.'},
+      {id:'q32',type:'scale',text:'Understanding of your unit economics — true cost to acquire, serve and retain vs. lifetime value.'},
+      {id:'q33',type:'scale',text:'Financial discipline — do you know your numbers weekly, or when the accountant sends them?'},
+      {id:'q33o',type:'open',text:'If you had to grow net profit 25% in 12 months without a single new customer, what specifically would you do — and why haven\'t you done it yet?'},
+    ]
+  },
+  {
+    id:'p3', label:'Part III', title:'The Founder Beneath the CEO',
+    color:'coral', stripe:'stripe-coral',
+    subtitle:'Open text only. Write the first thing that comes. Edit nothing.',
+    questions:[
+      {id:'q34',type:'open',text:'Describe your business in the language you would use with someone you trust completely — not a pitch, not a LinkedIn post. What is it, honestly?'},
+      {id:'q35',type:'open',text:'What does this business ask of you that you resent giving — even a little? Time, identity, energy, compromise, a version of yourself that is not quite you?'},
+      {id:'q36',type:'open',text:'Where in your business are you performing a role versus living one — doing what the business needs versus what you are genuinely built for?'},
+      {id:'q37',type:'open',text:'If the business were a person, describe the relationship. Partnership? Dependency? Hostage situation? Something you have outgrown?'},
+      {id:'q38',type:'open',text:'What version of this business would make you proud in 10 years — and what version would make you quietly ashamed of how you spent your time?'},
+      {id:'q39',type:'open',text:'"I started this business because _______ and I am still here because _______." Are those two answers the same? Should they be?'},
+      {id:'q40',type:'open',text:'What would you build if you knew it would succeed — but it is not this?'},
+    ]
+  },
+  {
+    id:'p4', label:'Part IV', title:'Life by Design',
+    color:'amber', stripe:'stripe-amber',
+    subtitle:'Drawn from Stanford d.school\'s Life Design framework. The question is not whether your business is working. The question is whether your life is.',
+    questions:[
+      {id:'q41',type:'scale',text:'Coherence between your business ambition and your life ambition.',sub:'1 = they are in active conflict · 10 = they are expressions of the same thing'},
+      {id:'q42',type:'alloc',text:'Map your energy allocation across five domains. They must total 100%.'},
+      {id:'q43',type:'radio',text:'The Regret Minimisation question. At 80, looking back, which do you fear more?',options:['That I played it safe and never found out what I was truly capable of','That I pushed so hard for the business that I missed what mattered most in the life around it']},
+      {id:'q44a',type:'open',text:'Path A — Current trajectory: If you change nothing, where does this business take you in 5 years? What does your life look like? Be honest, not optimistic.'},
+      {id:'q44b',type:'open',text:'Path B — Accelerated trajectory: If you committed fully — the right capital, the right people, the decisions you have been avoiding — what could this become? What would it cost you personally?'},
+      {id:'q44c',type:'open',text:'Path C — The other life: The thing you have not said out loud yet. The beach hotel in Bali. The fund. The NGO. The complete reinvention. Describe it as if it were already real.'},
+      {id:'q45',type:'radio',text:'Which path frightens you more?',options:['Path B — the accelerated version of this business','Path C — the completely different life']},
+    ]
+  },
+  {
+    id:'p5', label:'Part V', title:'The Verdict',
+    color:'blue', stripe:'stripe-blue',
+    subtitle:'Five questions. First answer only. The considered answer is the managed answer.',
+    questions:[
+      {id:'q46',type:'open',text:'If a great mentor sat across from you right now and asked "are you playing the right game?" — what would you say?'},
+      {id:'q47',type:'scale',text:'How much do you want to be doing this specific business in 5 years?',sub:'1 = I am already mentally elsewhere · 10 = completely, without reservation'},
+      {id:'q48',type:'open',text:'Complete this: "The thing I know I need to do but have been avoiding is ___________."'},
+      {id:'q49',type:'radio',text:'If you woke up tomorrow and the business was genuinely gone, your first feeling would be:',options:['Grief — I would feel real loss','Fear — what would I do without it','Relief — honestly, relief','Liberation — I have been waiting for permission to stop','All of the above']},
+      {id:'q50',type:'open',text:'What do you want to walk out of this forum having decided — not discussed, decided?'},
+    ]
+  }
+];
+
+const ARCHETYPE_MAP = {
+  q1:{a:'Strategist',b:'Connector'},q2:{a:'Builder',b:'Executor'},
+  q3:{a:'Strategist',b:'Executor'},q4:{a:'Strategist',b:'Builder'},
+  q5:{a:'Executor',b:'Maverick'},q6:{a:'Builder',b:'Connector'},
+  q7:{a:'Executor',b:'Builder'},q8:{a:'Strategist',b:'Connector'},
+  q9:{a:'Executor',b:'Strategist'},q10:{a:'Maverick',b:'Builder'},
+  q11:{a:'Maverick',b:'Builder'},q12:{a:'Builder',b:'Maverick'},
+};
+
+const ARCHETYPE_COLORS = {
+  Builder:{bg:'#EEEDFE',c:'#4a3f8f'},
+  Connector:{bg:'#E1F5EE',c:'#0f6e56'},
+  Strategist:{bg:'#E6F1FB',c:'#1a5a9a'},
+  Executor:{bg:'#FAEEDA',c:'#8a5210'},
+  Maverick:{bg:'#FAECE7',c:'#a03820'},
+};
+
+const ARCHETYPE_DESC = {
+  Builder:'You originate. Creation is the oxygen. You are most dangerous when given a blank canvas and a problem worth solving. Watch for: getting bored once the build is done and someone else needs to run what you created.',
+  Connector:'You move through people. Your leverage is relational, your influence is felt before it is heard. The room changes when you walk in. Watch for: mistaking harmony for alignment, and popularity for direction.',
+  Strategist:'You see the board before you move the pieces. Deliberate, pattern-reading, risk-aware. You are often the smartest person in the room and sometimes the slowest to act. Watch for: analysis becoming a substitute for commitment.',
+  Executor:'You close the loop. Where others create ambiguity, you create accountability. People trust you because you do what you say. Watch for: optimising a system that should be questioned, not refined.',
+  Maverick:'You disrupt from the inside. Conventional wisdom is your starting point, never your destination. You see differently and move differently. Watch for: change for its own sake — not all systems are broken.',
+};
+
+let currentPart = 0;
+let answers = {};
+
+function totalAlloc(which) {
+  return ['work','health','relationships','growth','rest']
+    .reduce((s,k) => s + (parseInt(answers['q42_'+which+'_'+k]||0)||0), 0);
+}
+
+function computeArchetype() {
+  const counts = {};
+  Object.keys(ARCHETYPE_MAP).forEach(qid => {
+    const val = answers[qid];
+    if (val) { const t = ARCHETYPE_MAP[qid][val]; counts[t] = (counts[t]||0)+1; }
+  });
+  return Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+}
+
+function computeScores() {
+  const dims = {
+    Sales:['q13','q14','q15'],Marketing:['q16','q17','q18'],
+    Product:['q19','q20','q21'],Operations:['q22','q23','q24'],
+    Retention:['q25','q26','q27'],Competition:['q28','q29','q30'],
+    Margins:['q31','q32','q33'],
+  };
+  const result = {};
+  Object.entries(dims).forEach(([dim,qs]) => {
+    const vals = qs.map(q=>parseInt(answers[q]||0)).filter(v=>v>0);
+    result[dim] = vals.length ? Math.round(vals.reduce((a,b)=>a+b,0)/vals.length) : 0;
+  });
+  return result;
+}
+
+function updateProgress() {
+  const total = PARTS.length - 1;
+  const pct = currentPart === 0 ? 0 : Math.round((currentPart / total)*100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = currentPart === 0 ? 'Not started' : currentPart <= total ? `Part ${currentPart} of ${total}` : 'Complete';
+  const part = PARTS[currentPart];
+  document.getElementById('partTag').textContent = part && part.label ? part.label : (currentPart === 0 ? 'Executive Edition' : 'Results');
+}
+
+function render() {
+  updateProgress();
+  const main = document.getElementById('main');
+  const nav = document.getElementById('navBar');
+  if (currentPart === 0) { main.innerHTML = renderIntro(); renderNav(null,'Begin the diagnostic →',()=>{ currentPart=1;render(); }); }
+  else if (currentPart > 0 && currentPart < PARTS.length) { main.innerHTML = renderPart(currentPart); renderNav(()=>{ currentPart--;render(); }, currentPart < PARTS.length-1 ? 'Continue →' : 'See my results →', ()=>{ currentPart++;render(); }); }
+  else { main.innerHTML = renderResults(); renderNav(()=>{ currentPart--;render(); }, null, null); }
+  window.scrollTo(0,0);
+}
+
+function renderNav(backFn, nextLabel, nextFn) {
+  const nav = document.getElementById('navBar');
+  nav.innerHTML = '';
+  if (backFn) {
+    const b = document.createElement('button');
+    b.className = 'btn btn-ghost'; b.textContent = '← Back';
+    b.onclick = backFn; nav.appendChild(b);
+  } else {
+    nav.appendChild(document.createElement('span'));
+  }
+  const center = document.createElement('div');
+  center.className = 'nav-center';
+  if (currentPart > 0 && currentPart < PARTS.length) {
+    center.textContent = `${currentPart} of ${PARTS.length-1}`;
+  }
+  nav.appendChild(center);
+  if (nextLabel && nextFn) {
+    const b = document.createElement('button');
+    b.className = 'btn btn-primary'; b.textContent = nextLabel;
+    b.onclick = nextFn; nav.appendChild(b);
+  } else {
+    nav.appendChild(document.createElement('span'));
+  }
+}
+
+function renderIntro() {
+  return `
+    <div class="intro-hero">
+      <h1>The questions<br><em>nobody asks</em><br>you to answer.</h1>
+    </div>
+    <p class="intro-subtitle">A five-part executive diagnostic for entrepreneurs who are done pretending the business review is the same as the life review. Built to Stanford d.school standard. Designed for EO forum.</p>
+    <div class="intro-warning">
+      <p>This diagnostic is built on a single premise: the most dangerous thing an entrepreneur can do is optimise a life they have not consciously designed. Write the first thing that comes. Edit nothing. The considered answer is always the managed answer.</p>
+    </div>
+    <div class="form-field-group">
+      <label class="field-label">Your name <span style="color:var(--ink-light);font-weight:400;">(optional — enables richer AI debrief)</span></label>
+      <input type="text" placeholder="First name or full name" oninput="answers['name']=this.value" value="${answers['name']||''}">
+    </div>
+    <div class="form-field-group">
+      <label class="field-label">Industry / sector</label>
+      <input type="text" placeholder="e.g. Property, Technology, F&B, Professional Services" oninput="answers['industry']=this.value" value="${answers['industry']||''}">
+    </div>
+    <div class="two-col">
+      <div class="form-field-group">
+        <label class="field-label">Years in business</label>
+        <select onchange="answers['years']=this.value">
+          <option value="">Select</option>
+          ${['0–2','3–5','6–10','11–20','20+'].map(v=>`<option ${answers['years']===v?'selected':''}>${v}</option>`).join('')}
+        </select>
+      </div>
+      <div class="form-field-group">
+        <label class="field-label">Annual revenue</label>
+        <select onchange="answers['revenue']=this.value">
+          <option value="">Select</option>
+          ${['Under RM1M','RM1–5M','RM5–20M','RM20–50M','RM50M+'].map(v=>`<option ${answers['revenue']===v?'selected':''}>${v}</option>`).join('')}
+        </select>
+      </div>
+    </div>
+  `;
+}
+
+function renderPart(idx) {
+  const part = PARTS[idx];
+  let qNum = 0;
+  const scaleQs = ['q13','q14','q15','q16','q17','q18','q19','q20','q21','q22','q23','q24','q25','q26','q27','q28','q29','q30','q31','q32','q33','q41','q47'];
+  let globalQ = 0;
+  for (let i=1;i<idx;i++) { globalQ += (PARTS[i].questions||[]).filter(q=>!q.id.endsWith('o')).length; }
+
+  let html = `<div class="section-intro">
+    <div class="part-stripe ${part.stripe}">${part.label} — ${part.title}</div>
+    <h2>${part.title}</h2>
+    <p>${part.subtitle}</p>
+  </div>`;
+
+  part.questions.forEach((q,qi) => {
+    const isPair = q.type==='pair';
+    const isScale = q.type==='scale';
+    const isOpen = q.type==='open';
+    const isAlloc = q.type==='alloc';
+    const isRadio = q.type==='radio';
+    if (!q.id.endsWith('o') && q.type!=='alloc') globalQ++;
+
+    html += `<div class="q-block">`;
+    if (!q.id.endsWith('o') && q.type!=='alloc') {
+      html += `<div class="q-number">Q${globalQ}</div>`;
+    }
+    html += `<p class="q-text">${q.text}</p>`;
+    if (q.sub) html += `<p class="q-sub">${q.sub}</p>`;
+
+    if (isPair) {
+      const sel = answers[q.id];
+      html += `<div class="pair-grid">
+        <button class="pair-btn ${sel==='a'?'selected':''}" onclick="answers['${q.id}']='a';rerenderQ('${q.id}')">${q.a}</button>
+        <button class="pair-btn ${sel==='b'?'selected':''}" onclick="answers['${q.id}']='b';rerenderQ('${q.id}')">${q.b}</button>
+      </div>`;
+    }
+
+    if (isScale) {
+      const sel = answers[q.id];
+      html += `<div class="scale-wrap" id="scale_${q.id}"><div class="scale-row">`;
+      for(let i=1;i<=10;i++) {
+        html += `<button class="scale-btn ${sel==i?'selected':''}" onclick="answers['${q.id}']=${i};rerenderScale('${q.id}')">${i}</button>`;
+      }
+      html += `</div><div class="scale-labels"><span>Poor / struggling</span><span>World class</span></div></div>`;
+    }
+
+    if (isOpen) {
+      html += `<textarea placeholder="Write the first thing that comes. Edit nothing." oninput="answers['${q.id}']=this.value">${answers[q.id]||''}</textarea>`;
+    }
+
+    if (isAlloc) {
+      const domains = [{key:'work',label:'Business / work'},{key:'health',label:'Health & body'},{key:'relationships',label:'Relationships'},{key:'growth',label:'Personal growth & meaning'},{key:'rest',label:'Rest, play & renewal'}];
+      const ct = totalAlloc('curr'), it = totalAlloc('ideal');
+      html += `<div class="alloc-grid">
+        <div>
+          <div class="alloc-col-label">Current reality</div>
+          ${domains.map(d=>`<div class="alloc-row"><span class="alloc-domain">${d.label}</span><input class="alloc-input" type="number" min="0" max="100" placeholder="%" value="${answers['q42_curr_'+d.key]||''}" oninput="answers['q42_curr_${d.key}']=this.value;updateAllocTotal('curr')"></div>`).join('')}
+          <div class="alloc-total" id="alloc_curr_total" style="color:${ct===100?'var(--green-ok)':ct>100?'var(--red-warn)':'var(--ink-light)'}">${ct}/100 ${ct===100?'✓':''}</div>
+        </div>
+        <div>
+          <div class="alloc-col-label">Ideal allocation</div>
+          ${domains.map(d=>`<div class="alloc-row"><span class="alloc-domain">${d.label}</span><input class="alloc-input" type="number" min="0" max="100" placeholder="%" value="${answers['q42_ideal_'+d.key]||''}" oninput="answers['q42_ideal_${d.key}']=this.value;updateAllocTotal('ideal')"></div>`).join('')}
+          <div class="alloc-total" id="alloc_ideal_total" style="color:${it===100?'var(--green-ok)':it>100?'var(--red-warn)':'var(--ink-light)'}">${it}/100 ${it===100?'✓':''}</div>
+        </div>
+      </div>`;
+    }
+
+    if (isRadio) {
+      html += `<div class="radio-group">`;
+      q.options.forEach((opt,i)=>{
+        const val = String.fromCharCode(97+i);
+        const sel = answers[q.id]===val;
+        html += `<div class="radio-opt ${sel?'selected':''}" onclick="answers['${q.id}']='${val}';rerenderRadio('${q.id}')">
+          <div class="radio-dot"><div class="radio-dot-inner"></div></div>
+          <span class="radio-text">${opt}</span>
+        </div>`;
+      });
+      html += `</div>`;
+    }
+
+    html += `</div>`;
+  });
+
+  return html;
+}
+
+function rerenderQ(qid) {
+  const btns = document.querySelectorAll(`button[onclick*="'${qid}'"]`);
+  btns.forEach(btn => {
+    const isA = btn.getAttribute('onclick').includes("'a'");
+    btn.classList.toggle('selected', answers[qid] === (isA?'a':'b'));
+  });
+}
+
+function rerenderScale(qid) {
+  const wrap = document.getElementById('scale_'+qid);
+  if (!wrap) return;
+  wrap.querySelectorAll('.scale-btn').forEach((btn,i) => {
+    btn.classList.toggle('selected', answers[qid]==(i+1));
+  });
+}
+
+function rerenderRadio(qid) {
+  const opts = document.querySelectorAll(`.radio-opt[onclick*="'${qid}'"]`);
+  opts.forEach((opt,i) => {
+    const val = String.fromCharCode(97+i);
+    opt.classList.toggle('selected', answers[qid]===val);
+  });
+}
+
+function updateAllocTotal(which) {
+  const el = document.getElementById('alloc_'+which+'_total');
+  if (!el) return;
+  const t = totalAlloc(which);
+  el.textContent = t+'/100 '+(t===100?'✓':'');
+  el.style.color = t===100?'var(--green-ok)':t>100?'var(--red-warn)':'var(--ink-light)';
+}
+
+function renderResults() {
+  const arch = computeArchetype();
+  const primary = arch[0]?arch[0][0]:'Builder';
+  const secondary = arch[1]&&arch[1][0]!==primary?arch[1][0]:null;
+  const scores = computeScores();
+  const sorted = Object.entries(scores).sort((a,b)=>b[1]-a[1]);
+  const strongest = sorted[0];
+  const weakest = sorted[sorted.length-1];
+  const name = answers['name']||'Member';
+  const q47 = parseInt(answers['q47']||0);
+  const sentimentLabel = q47>=8?'Energised':q47>=5?'Cautious':q47>=3?'Conflicted':q47>0?'Fatigued':'Not rated';
+  const sentimentColors = {Energised:{bg:'#E1F5EE',c:'#0f6e56'},Cautious:{bg:'#FAEEDA',c:'#8a5210'},Conflicted:{bg:'#FAECE7',c:'#a03820'},Fatigued:{bg:'#FCEBEB',c:'#791F1F'},'Not rated':{bg:'#F1EFE8',c:'#5F5E5A'}};
+  const sc = sentimentColors[sentimentLabel];
+  const sentimentNote = {
+    Energised:'High conviction in the business. The question is whether pace and direction are right.',
+    Cautious:'Present but watching. There is something being held back — worth naming in the forum.',
+    Conflicted:'The score and the life are out of alignment. This is the most important thing to explore.',
+    Fatigued:'The business may be running on obligation, not conviction. Handle with radical honesty.',
+    'Not rated':'Complete Part V to see your alignment read.'
+  }[sentimentLabel];
+
+  return `
+    <div class="result-hero">
+      <h1>Your diagnostic profile</h1>
+      <p class="result-meta">${name}${answers['industry']?' · '+answers['industry']:''}${answers['revenue']?' · '+answers['revenue']:''}</p>
+    </div>
+
+    <div class="result-section">
+      <h3>Character archetype</h3>
+      <div class="archetype-card">
+        <div class="archetype-badges">
+          <span class="badge" style="background:${ARCHETYPE_COLORS[primary].bg};color:${ARCHETYPE_COLORS[primary].c};">Primary: ${primary}</span>
+          ${secondary?`<span class="badge" style="background:${ARCHETYPE_COLORS[secondary].bg};color:${ARCHETYPE_COLORS[secondary].c};">Secondary: ${secondary}</span>`:''}
+        </div>
+        <div class="archetype-desc">${ARCHETYPE_DESC[primary]}</div>
+      </div>
+    </div>
+
+    <div class="result-section">
+      <h3>Commercial engine</h3>
+      <div class="score-card">
+        ${sorted.map(([dim,score])=>`
+          <div class="score-item">
+            <span class="score-dim">${dim}</span>
+            <div class="score-track"><div class="score-fill" style="width:${score*10}%"></div></div>
+            <span class="score-val">${score||'—'}</span>
+          </div>`).join('')}
+        <div class="tag-row">
+          ${strongest[1]>0?`<span class="tag" style="background:#E1F5EE;color:#0f6e56;">Strongest: ${strongest[0]}</span>`:''}
+          ${weakest[1]>0&&weakest[0]!==strongest[0]?`<span class="tag" style="background:#FAECE7;color:#a03820;">Most vulnerable: ${weakest[0]}</span>`:''}
+        </div>
+      </div>
+    </div>
+
+    <div class="result-section">
+      <h3>Life alignment signals</h3>
+      <div class="signal-card">
+        <div class="signal-chips">
+          ${q47>0?`<span class="chip" style="background:${sc.bg};color:${sc.c};">${sentimentLabel} · ${q47}/10 conviction</span>`:''}
+          ${answers['q43']?`<span class="chip" style="background:#EEEDFE;color:#4a3f8f;">Fears: ${answers['q43']==='a'?'Playing it safe':'Missing what matters'}</span>`:''}
+          ${answers['q45']?`<span class="chip" style="background:#FAEEDA;color:#8a5210;">More frightened by: Path ${answers['q45']==='a'?'B':'C'}</span>`:''}
+        </div>
+        <div class="signal-note">${sentimentNote}</div>
+      </div>
+    </div>
+
+    <div class="result-section">
+      <h3>Copy for AI debrief</h3>
+      <div class="copy-card">
+        <p>Paste your results into Claude with the AI debrief prompt to receive your full executive analysis — archetype read, founder-CEO tension score, life alignment rating, growth mode recommendation, and the one question you have been carefully not answering.</p>
+        <button class="copy-btn" id="copyBtn" onclick="copyResults()">Copy full diagnostic results to clipboard</button>
+      </div>
+    </div>
+  `;
+}
+
+function copyResults() {
+  const arch = computeArchetype();
+  const primary = arch[0]?arch[0][0]:'—';
+  const secondary = arch[1]&&arch[1][0]!==primary?arch[1][0]:'—';
+  const scores = computeScores();
+  const lines = [
+    'EO GROWTH DIAGNOSTIC — EXECUTIVE EDITION',
+    '==========================================',
+    `Name: ${answers['name']||'Anonymous'} | Industry: ${answers['industry']||'—'} | Revenue: ${answers['revenue']||'—'} | Years: ${answers['years']||'—'}`,
+    '',
+    'PART I — CHARACTER ARCHETYPE (forced-choice pairs)',
+    ...Object.keys(ARCHETYPE_MAP).map(qid=>`${qid}: ${answers[qid]||'—'} → ${answers[qid]?ARCHETYPE_MAP[qid][answers[qid]]:'not answered'}`),
+    `Computed primary archetype: ${primary}`,
+    `Computed secondary archetype: ${secondary}`,
+    '',
+    'PART II — COMMERCIAL SCORES (1–10)',
+    ...['q13','q14','q15','q16','q17','q18','q19','q20','q21','q22','q23','q24','q25','q26','q27','q28','q29','q30','q31','q32','q33'].map(q=>`${q}: ${answers[q]||'—'}`),
+    '',
+    'COMMERCIAL OPEN TEXT',
+    `q15o (sales pattern): ${answers['q15o']||'—'}`,
+    `q18o (marketing gap): ${answers['q18o']||'—'}`,
+    `q21o (defensibility): ${answers['q21o']||'—'}`,
+    `q24o (operational failure): ${answers['q24o']||'—'}`,
+    `q27o (real churn reason): ${answers['q27o']||'—'}`,
+    `q30o (respected competitor): ${answers['q30o']||'—'}`,
+    `q33o (profit lever): ${answers['q33o']||'—'}`,
+    '',
+    'PART III — FOUNDER IDENTITY',
+    `q34 (honest description): ${answers['q34']||'—'}`,
+    `q35 (what I resent giving): ${answers['q35']||'—'}`,
+    `q36 (performing vs living): ${answers['q36']||'—'}`,
+    `q37 (business as relationship): ${answers['q37']||'—'}`,
+    `q38 (proud vs ashamed): ${answers['q38']||'—'}`,
+    `q39 (started vs still here): ${answers['q39']||'—'}`,
+    `q40 (what else I would build): ${answers['q40']||'—'}`,
+    '',
+    'PART IV — LIFE DESIGN',
+    `q41 (life-business coherence): ${answers['q41']||'—'}/10`,
+    `Current allocation: Work ${answers['q42_curr_work']||0}% / Health ${answers['q42_curr_health']||0}% / Relationships ${answers['q42_curr_relationships']||0}% / Growth ${answers['q42_curr_growth']||0}% / Rest ${answers['q42_curr_rest']||0}%`,
+    `Ideal allocation: Work ${answers['q42_ideal_work']||0}% / Health ${answers['q42_ideal_health']||0}% / Relationships ${answers['q42_ideal_relationships']||0}% / Growth ${answers['q42_ideal_growth']||0}% / Rest ${answers['q42_ideal_rest']||0}%`,
+    `q43 (regret fear): ${answers['q43']==='a'?'Playing it safe':answers['q43']==='b'?'Missing what matters':'—'}`,
+    `Path A (current): ${answers['q44a']||'—'}`,
+    `Path B (accelerated): ${answers['q44b']||'—'}`,
+    `Path C (other life): ${answers['q44c']||'—'}`,
+    `q45 (frightened more by): ${answers['q45']==='a'?'Path B (accelerated business)':answers['q45']==='b'?'Path C (different life)':'—'}`,
+    '',
+    'PART V — VERDICT',
+    `q46 (right game?): ${answers['q46']||'—'}`,
+    `q47 (5-year conviction): ${answers['q47']||'—'}/10`,
+    `q48 (avoiding): ${answers['q48']||'—'}`,
+    `q49 (if business was gone): ${answers['q49']||'—'}`,
+    `q50 (what to decide today): ${answers['q50']||'—'}`,
+  ];
+  navigator.clipboard.writeText(lines.join('\n')).then(()=>{
+    const btn = document.getElementById('copyBtn');
+    if(btn){btn.textContent='Copied to clipboard ✓';setTimeout(()=>{btn.textContent='Copy full diagnostic results to clipboard';},2500);}
+  });
+}
+
+render();
+</script>
+</body>
+</html>

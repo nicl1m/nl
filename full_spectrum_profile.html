@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Full Spectrum Profile — EO Intelligence Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:#1c1917;--ink-mid:#57534e;--ink-light:#a8a29e;--ink-faint:#e7e5e4;
+  --cream:#fafaf9;--white:#ffffff;
+  --gold:#92400e;--gold-light:#fef3c7;
+  --jade:#065f46;--jade-light:#d1fae5;
+  --indigo:#3730a3;--indigo-light:#e0e7ff;
+  --rose:#9f1239;--rose-light:#ffe4e6;
+  --sky:#0c4a6e;--sky-light:#e0f2fe;
+  --violet:#4c1d95;--violet-light:#ede9fe;
+  --earth:#713f12;--earth-light:#fef9c3;
+  --slate:#1e293b;--slate-light:#f1f5f9;
+  --r:10px;--rs:6px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);font-size:15px;line-height:1.65;}
+.shell{display:flex;flex-direction:column;min-height:100vh;}
+
+/* TOP BAR */
+.topbar{position:sticky;top:0;z-index:200;background:var(--white);border-bottom:1px solid var(--ink-faint);padding:.875rem 2rem;display:flex;align-items:center;gap:1.5rem;}
+.logo{font-family:'DM Serif Display',serif;font-size:16px;letter-spacing:-.02em;white-space:nowrap;}
+.logo em{font-style:italic;color:var(--gold);}
+.prog-wrap{flex:1;max-width:340px;}
+.prog-track{height:3px;background:var(--ink-faint);border-radius:2px;overflow:hidden;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--jade));border-radius:2px;transition:width .5s ease;}
+.prog-lbl{font-size:11px;color:var(--ink-light);margin-top:3px;letter-spacing:.04em;}
+.step-tag{font-size:11px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-light);margin-left:auto;}
+
+/* MAIN */
+.main{flex:1;max-width:740px;margin:0 auto;width:100%;padding:3rem 2rem 7rem;}
+
+/* HERO */
+.hero{padding:2.5rem 0 2rem;border-bottom:1px solid var(--ink-faint);margin-bottom:2.5rem;}
+.hero h1{font-family:'DM Serif Display',serif;font-size:40px;font-weight:400;letter-spacing:-.03em;line-height:1.1;margin-bottom:.75rem;}
+.hero h1 em{font-style:italic;color:var(--gold);}
+.hero p{font-size:14px;color:var(--ink-mid);max-width:540px;line-height:1.7;}
+
+/* SECTION HEADERS */
+.sec-head{margin-bottom:2rem;}
+.sec-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.75rem;}
+.sec-head h2{font-family:'DM Serif Display',serif;font-size:26px;font-weight:400;letter-spacing:-.02em;margin-bottom:.4rem;}
+.sec-head p{font-size:14px;color:var(--ink-mid);line-height:1.6;}
+
+/* FORM ELEMENTS */
+.field{margin-bottom:1.5rem;}
+.field label{display:block;font-size:11px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-light);margin-bottom:7px;}
+input[type=text],input[type=date],input[type=time],select,textarea{
+  width:100%;padding:11px 14px;font-family:'DM Sans',sans-serif;font-size:14px;
+  color:var(--ink);background:var(--white);border:1px solid var(--ink-faint);
+  border-radius:var(--rs);outline:none;transition:border-color .15s;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);}
+textarea{min-height:88px;resize:vertical;line-height:1.6;}
+textarea::placeholder,input::placeholder{color:var(--ink-light);font-style:italic;}
+select{appearance:none;cursor:pointer;}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;}
+
+/* SYSTEM CARDS */
+.sys-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:2.5rem;}
+.sys-card{background:var(--white);border:1px solid var(--ink-faint);border-radius:var(--r);padding:1.25rem;cursor:pointer;transition:border-color .2s;}
+.sys-card:hover{border-color:var(--ink-light);}
+.sys-card.active{border-color:var(--gold);background:var(--gold-light);}
+.sys-icon{font-size:22px;margin-bottom:.5rem;}
+.sys-name{font-size:13px;font-weight:500;color:var(--ink);margin-bottom:3px;}
+.sys-desc{font-size:12px;color:var(--ink-mid);line-height:1.5;}
+
+/* COMPUTED BADGES */
+.computed-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-bottom:2rem;}
+.comp-card{background:var(--white);border:1px solid var(--ink-faint);border-radius:var(--r);padding:1rem;}
+.comp-label{font-size:11px;color:var(--ink-light);letter-spacing:.05em;text-transform:uppercase;margin-bottom:5px;}
+.comp-val{font-size:18px;font-weight:500;color:var(--ink);margin-bottom:2px;}
+.comp-sub{font-size:12px;color:var(--ink-mid);}
+
+/* ENNEAGRAM SELECTOR */
+.enn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;}
+.enn-btn{padding:12px 8px;border:1px solid var(--ink-faint);border-radius:var(--rs);background:var(--white);cursor:pointer;text-align:center;transition:all .15s;}
+.enn-btn:hover{border-color:var(--gold);background:var(--gold-light);}
+.enn-btn.sel{border-color:var(--gold);background:var(--gold-light);}
+.enn-num{font-size:18px;font-weight:500;color:var(--ink);margin-bottom:3px;}
+.enn-name{font-size:11px;color:var(--ink-mid);}
+
+/* MBTI */
+.mbti-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;}
+.mbti-pair{background:var(--white);border:1px solid var(--ink-faint);border-radius:var(--rs);padding:12px;}
+.mbti-pair-label{font-size:11px;color:var(--ink-light);letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px;}
+.mbti-opts{display:flex;gap:6px;}
+.mbti-opt{flex:1;padding:8px 4px;text-align:center;font-size:13px;font-weight:500;border:1px solid var(--ink-faint);border-radius:var(--rs);cursor:pointer;transition:all .15s;color:var(--ink-mid);}
+.mbti-opt:hover{border-color:var(--gold);}
+.mbti-opt.sel{border-color:var(--gold);background:var(--gold-light);color:var(--gold);}
+
+/* I CHING */
+.hexagram-display{display:flex;flex-direction:column;align-items:center;gap:6px;margin:1.5rem 0;}
+.hex-line{width:120px;height:10px;display:flex;gap:8px;}
+.hex-line-solid{flex:1;background:var(--ink);border-radius:2px;}
+.hex-line-broken-l,.hex-line-broken-r{flex:1;background:var(--ink);border-radius:2px;}
+.hex-name{font-family:'DM Serif Display',serif;font-size:20px;margin-top:.5rem;}
+.hex-num{font-size:13px;color:var(--ink-light);}
+
+/* RESULT PANELS */
+.result-hero{border-bottom:1px solid var(--ink-faint);padding-bottom:2rem;margin-bottom:2.5rem;}
+.result-hero h1{font-family:'DM Serif Display',serif;font-size:32px;font-weight:400;letter-spacing:-.02em;margin-bottom:.4rem;}
+.result-meta{font-size:13px;color:var(--ink-light);}
+.result-section{margin-bottom:2.5rem;}
+.result-section h3{font-family:'DM Serif Display',serif;font-size:22px;font-weight:400;margin-bottom:1rem;letter-spacing:-.01em;}
+
+.profile-card{background:var(--white);border:1px solid var(--ink-faint);border-radius:var(--r);padding:1.5rem;margin-bottom:1rem;}
+.profile-card h4{font-size:13px;font-weight:500;color:var(--ink);margin-bottom:.75rem;display:flex;align-items:center;gap:8px;}
+.profile-card h4 .badge{font-size:10px;padding:2px 8px;border-radius:20px;font-weight:500;}
+.profile-card p{font-size:14px;color:var(--ink-mid);line-height:1.7;margin-bottom:.5rem;}
+.profile-card p:last-child{margin-bottom:0;}
+
+.ai-output{background:var(--slate);border-radius:var(--r);padding:1.5rem;margin-bottom:1rem;}
+.ai-output p{font-size:14px;color:#e2e8f0;line-height:1.8;margin-bottom:1rem;}
+.ai-output p:last-child{margin-bottom:0;}
+.ai-output h4{font-size:12px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:#94a3b8;margin-bottom:.75rem;margin-top:1.25rem;}
+.ai-output h4:first-child{margin-top:0;}
+
+.loading-shimmer{background:var(--slate);border-radius:var(--r);padding:1.5rem;}
+.shimmer-line{height:14px;background:#334155;border-radius:3px;margin-bottom:10px;animation:shimmer 1.4s ease-in-out infinite;}
+.shimmer-line.w60{width:60%;}
+.shimmer-line.w80{width:80%;}
+.shimmer-line.w40{width:40%;}
+.shimmer-line.w90{width:90%;}
+@keyframes shimmer{0%,100%{opacity:.6;}50%{opacity:1;}}
+
+/* NAV */
+.navfoot{position:fixed;bottom:0;left:0;right:0;background:var(--white);border-top:1px solid var(--ink-faint);padding:.875rem 2rem;display:flex;align-items:center;justify-content:space-between;z-index:200;}
+.btn{padding:11px 24px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;border-radius:var(--rs);cursor:pointer;transition:all .15s;border:1px solid transparent;}
+.btn-gold{background:var(--gold);color:var(--white);border-color:var(--gold);}
+.btn-gold:hover{opacity:.87;}
+.btn-ghost{background:transparent;color:var(--ink-mid);border-color:var(--ink-faint);}
+.btn-ghost:hover{background:var(--ink-faint);}
+.btn-full{width:100%;padding:14px;font-size:15px;}
+.nav-step{font-size:12px;color:var(--ink-light);letter-spacing:.04em;}
+
+.divider{border:none;border-top:1px solid var(--ink-faint);margin:2rem 0;}
+.copy-btn{width:100%;padding:13px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;background:var(--ink);color:var(--white);border:none;border-radius:var(--rs);cursor:pointer;margin-top:.75rem;transition:opacity .15s;}
+.copy-btn:hover{opacity:.85;}
+.note{font-size:12px;color:var(--ink-light);font-style:italic;margin-top:.5rem;}
+
+@media(max-width:600px){
+  .main{padding:2rem 1.25rem 6rem;}
+  .topbar{padding:.75rem 1.25rem;}
+  .navfoot{padding:.75rem 1.25rem;}
+  .two-col,.three-col,.sys-grid,.computed-grid,.enn-grid,.mbti-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+<div class="topbar">
+  <div class="logo">Full <em>Spectrum</em> Profile</div>
+  <div class="prog-wrap">
+    <div class="prog-track"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+    <div class="prog-lbl" id="progLbl">EO Intelligence Report</div>
+  </div>
+  <div class="step-tag" id="stepTag">Step 1 of 4</div>
+</div>
+
+<div class="main" id="main"></div>
+
+<div class="navfoot" id="navfoot"></div>
+</div>
+
+<script>
+// ─── STATE ───────────────────────────────────────────────────────────────────
+let step = 0;
+let D = {
+  initials:'', dob:'', tob:'', pob:'', gender:'',
+  enneagram:'', mbtiE:'', mbtiN:'', mbtiF:'', mbtiJ:'',
+  iching_q:'',
+  eoGrowth:''
+};
+let computed = {};
+let aiResult = null;
+let generating = false;
+
+// ─── METAPHYSICAL ENGINES ────────────────────────────────────────────────────
+
+function getBaziDayMaster(dob) {
+  if (!dob) return null;
+  const d = new Date(dob);
+  const stems = ['甲 Jiǎ','乙 Yǐ','丙 Bǐng','丁 Dīng','戊 Wù','己 Jǐ','庚 Gēng','辛 Xīn','壬 Rén','癸 Guǐ'];
+  const stemNames = ['Yang Wood','Yin Wood','Yang Fire','Yin Fire','Yang Earth','Yin Earth','Yang Metal','Yin Metal','Yang Water','Yin Water'];
+  const branches = ['子 Zǐ','丑 Chǒu','寅 Yín','卯 Mǎo','辰 Chén','巳 Sì','午 Wǔ','未 Wèi','申 Shēn','酉 Yǒu','戌 Xū','亥 Hài'];
+  const branchNames = ['Rat','Ox','Tiger','Rabbit','Dragon','Snake','Horse','Goat','Monkey','Rooster','Dog','Pig'];
+  const jd = Math.floor((d.getTime()/86400000)+2440588);
+  const stemIdx = ((jd+9)%10+10)%10;
+  const branchIdx = ((jd+1)%12+12)%12;
+  const yearStem = ((d.getFullYear()-4)%10+10)%10;
+  const yearBranch = ((d.getFullYear()-4)%12+12)%12;
+  const elements = ['Wood','Wood','Fire','Fire','Earth','Earth','Metal','Metal','Water','Water'];
+  const el = elements[stemIdx];
+  const polarity = stemIdx%2===0?'Yang':'Yin';
+  const luckPillarAge = (10 - (stemIdx%2===0 ? (d.getMonth()<2?11:d.getMonth()) : (11-d.getMonth())))%10||10;
+  return {
+    dayStem: stems[stemIdx], dayBranch: branches[branchIdx],
+    dayMasterName: stemNames[stemIdx], dayBranchAnimal: branchNames[branchIdx],
+    yearStem: stems[yearStem], yearBranch: branches[yearBranch],
+    yearAnimal: branchNames[yearBranch], element: el, polarity,
+    luckPillarAge, currentYear2025Element: 'Fire', currentYear2025: 'Yi Si — Wood Snake'
+  };
+}
+
+function getChineseZodiac(dob) {
+  if (!dob) return null;
+  const d = new Date(dob);
+  const y = d.getFullYear();
+  const animals = ['Rat','Ox','Tiger','Rabbit','Dragon','Snake','Horse','Goat','Monkey','Rooster','Dog','Pig'];
+  const elements = ['Metal','Water','Wood','Fire','Earth'];
+  const polarity = ['Yang','Yin'];
+  const animal = animals[((y-4)%12+12)%12];
+  const element = elements[Math.floor(((y-4)%10)/2)];
+  const pol = polarity[((y-4)%2+2)%2];
+  const traits = {
+    Rat:'Intelligent, adaptable, charming, persuasive. Natural entrepreneur with acute instincts for opportunity.',
+    Ox:'Dependable, methodical, determined. Builds slowly but with extraordinary staying power.',
+    Tiger:'Bold, competitive, unpredictable. Born leader with magnetic charisma and a restless need for challenge.',
+    Rabbit:'Diplomatic, gracious, perceptive. Excellent at reading people and navigating complex relationships.',
+    Dragon:'Confident, ambitious, visionary. The most dynamic sign — commands attention in any room.',
+    Snake:'Wise, intuitive, discreet. Deep thinker with sophisticated taste and exceptional strategic mind.',
+    Horse:'Energetic, independent, adventurous. Thrives on freedom and movement — built for expansion.',
+    Goat:'Creative, compassionate, gentle. Brings beauty and harmony; excellent taste and artistic vision.',
+    Monkey:'Clever, versatile, innovative. Exceptional problem-solver who thrives on complexity and change.',
+    Rooster:'Observant, hardworking, organised. Detail-oriented perfectionist with strong communication skills.',
+    Dog:'Loyal, honest, diligent. The most trustworthy sign — values integrity above all else.',
+    Pig:'Generous, diligent, optimistic. Warm-hearted and sincere; builds lasting relationships and wealth.'
+  };
+  const compatibility = {
+    Rat:['Dragon','Monkey','Ox'],Ox:['Rat','Snake','Rooster'],Tiger:['Horse','Dog','Pig'],
+    Rabbit:['Goat','Pig','Dog'],Dragon:['Rat','Monkey','Rooster'],Snake:['Ox','Rooster','Monkey'],
+    Horse:['Tiger','Dog','Goat'],Goat:['Rabbit','Horse','Pig'],Monkey:['Rat','Dragon','Snake'],
+    Rooster:['Ox','Snake','Dragon'],Dog:['Tiger','Horse','Rabbit'],Pig:['Tiger','Rabbit','Goat']
+  };
+  return { animal, element, polarity:pol, traits:traits[animal], bestMatches:compatibility[animal] };
+}
+
+function getWesternAstrology(dob, tob) {
+  if (!dob) return null;
+  const d = new Date(dob);
+  const m = d.getMonth()+1, day = d.getDate();
+  const signs = [
+    {sign:'Capricorn',dates:'Dec 22–Jan 19',el:'Earth',mod:'Cardinal',ruler:'Saturn',traits:'Ambitious, disciplined, strategic. Natural executive energy — built for long-term achievement.'},
+    {sign:'Aquarius',dates:'Jan 20–Feb 18',el:'Air',mod:'Fixed',ruler:'Uranus',traits:'Visionary, independent, humanitarian. Sees the future others cannot — thrives on disruption.'},
+    {sign:'Pisces',dates:'Feb 19–Mar 20',el:'Water',mod:'Mutable',ruler:'Neptune',traits:'Intuitive, empathetic, imaginative. Deeply creative with extraordinary emotional intelligence.'},
+    {sign:'Aries',dates:'Mar 21–Apr 19',el:'Fire',mod:'Cardinal',ruler:'Mars',traits:'Pioneering, courageous, direct. The first sign — natural initiator with relentless drive.'},
+    {sign:'Taurus',dates:'Apr 20–May 20',el:'Earth',mod:'Fixed',ruler:'Venus',traits:'Patient, reliable, sensual. Builds lasting wealth through persistence and exceptional taste.'},
+    {sign:'Gemini',dates:'May 21–Jun 20',el:'Air',mod:'Mutable',ruler:'Mercury',traits:'Curious, versatile, communicative. Master connector who bridges worlds with effortless wit.'},
+    {sign:'Cancer',dates:'Jun 21–Jul 22',el:'Water',mod:'Cardinal',ruler:'Moon',traits:'Intuitive, protective, empathetic. Builds deep loyalty through emotional intelligence and care.'},
+    {sign:'Leo',dates:'Jul 23–Aug 22',el:'Fire',mod:'Fixed',ruler:'Sun',traits:'Confident, creative, generous. Natural performer with magnetic presence and bold vision.'},
+    {sign:'Virgo',dates:'Aug 23–Sep 22',el:'Earth',mod:'Mutable',ruler:'Mercury',traits:'Analytical, meticulous, service-oriented. Turns chaos into precision systems with quiet mastery.'},
+    {sign:'Libra',dates:'Sep 23–Oct 22',el:'Air',mod:'Cardinal',ruler:'Venus',traits:'Diplomatic, fair, aesthetic. Exceptional at negotiation, partnership and creating harmony.'},
+    {sign:'Scorpio',dates:'Oct 23–Nov 21',el:'Water',mod:'Fixed',ruler:'Pluto',traits:'Intense, perceptive, transformative. Sees beneath surfaces; builds deep trust and powerful alliances.'},
+    {sign:'Sagittarius',dates:'Nov 22–Dec 21',el:'Fire',mod:'Mutable',ruler:'Jupiter',traits:'Optimistic, philosophical, adventurous. The great expander — thrives in new territories and big ideas.'}
+  ];
+  let sun = signs[11];
+  if((m===1&&day>=20)||(m===2&&day<=18))sun=signs[1];
+  else if((m===2&&day>=19)||(m===3&&day<=20))sun=signs[2];
+  else if((m===3&&day>=21)||(m===4&&day<=19))sun=signs[3];
+  else if((m===4&&day>=20)||(m===5&&day<=20))sun=signs[4];
+  else if((m===5&&day>=21)||(m===6&&day<=20))sun=signs[5];
+  else if((m===6&&day>=21)||(m===7&&day<=22))sun=signs[6];
+  else if((m===7&&day>=23)||(m===8&&day<=22))sun=signs[7];
+  else if((m===8&&day>=23)||(m===9&&day<=22))sun=signs[8];
+  else if((m===9&&day>=23)||(m===10&&day<=22))sun=signs[9];
+  else if((m===10&&day>=23)||(m===11&&day<=21))sun=signs[10];
+  else if((m===11&&day>=22)||(m===12&&day<=21))sun=signs[11];
+  else sun=signs[0];
+  let rising = null;
+  if (tob) {
+    const hr = parseInt(tob.split(':')[0]);
+    const risingIdx = (Math.floor(hr/2) + 6) % 12;
+    rising = signs[risingIdx];
+  }
+  return { sun, rising, currentTransit:'Jupiter in Gemini amplifies communication, networking and short-distance expansion through mid-2025.' };
+}
+
+function getNumerology(dob, name) {
+  if (!dob) return null;
+  const parts = dob.split('-');
+  const y = parseInt(parts[0]), m = parseInt(parts[1]), d = parseInt(parts[2]);
+  const reduce = n => { while(n>9&&n!==11&&n!==22&&n!==33){ let s=0; String(n).split('').forEach(c=>s+=parseInt(c)); n=s; } return n; };
+  const lifePathRaw = y+m+d;
+  const lp = reduce(lifePathRaw);
+  const personalYear = reduce(new Date().getFullYear() + m + d);
+  const lpMeaning = {
+    1:'The Leader — independent, pioneering, original. You are here to initiate, lead and stand alone when necessary.',
+    2:'The Diplomat — cooperative, sensitive, perceptive. You are here to collaborate, mediate and build meaningful partnerships.',
+    3:'The Communicator — creative, expressive, social. You are here to inspire through words, art and authentic self-expression.',
+    4:'The Builder — disciplined, dependable, systematic. You are here to create lasting foundations through methodical effort.',
+    5:'The Freedom Seeker — versatile, adventurous, progressive. You are here to experience, change and expand beyond all limits.',
+    6:'The Nurturer — responsible, caring, harmonious. You are here to serve, heal and create beauty in your community.',
+    7:'The Seeker — analytical, introspective, spiritual. You are here to investigate, understand and master esoteric knowledge.',
+    8:'The Powerhouse — ambitious, executive, material mastery. You are here to build wealth, authority and lasting achievement.',
+    9:'The Humanitarian — compassionate, creative, visionary. You are here to serve humanity through your highest gifts.',
+    11:'The Illuminator — intuitive, inspirational, spiritual messenger. A master number — here to enlighten others.',
+    22:'The Master Builder — visionary with practical power. A master number — here to build something that changes the world.',
+    33:'The Master Teacher — unconditional love, creative genius. The rarest master number.'
+  };
+  const pyMeaning = {
+    1:'New beginnings. Plant seeds, initiate boldly. What you start now defines the next 9-year cycle.',
+    2:'Partnership and patience. Collaborate, nurture relationships. Avoid forcing outcomes.',
+    3:'Expression and creativity. Communicate, network, let your personality lead.',
+    4:'Build and consolidate. Hard work, systems, foundations. The results year for effort started in Year 1.',
+    5:'Change and freedom. Expect disruption and opportunity. Stay adaptable.',
+    6:'Responsibility and home. Family, service, community. A year to give back.',
+    7:'Reflection and mastery. Study, withdraw, deepen your expertise. Trust is tested.',
+    8:'Harvest and power. Financial and career manifestation. Your actions now yield material results.',
+    9:'Completion and release. Let go of what no longer serves. Prepare for the next cycle.'
+  };
+  return {
+    lifePath: lp, lifePathMeaning: lpMeaning[lp]||lpMeaning[9],
+    personalYear, personalYearMeaning: pyMeaning[personalYear]||pyMeaning[9],
+    missing: getMissingNumbers(dob)
+  };
+}
+
+function getMissingNumbers(dob) {
+  const digits = dob.replace(/-/g,'').split('').map(Number);
+  const missing = [];
+  for(let i=1;i<=9;i++) if(!digits.includes(i)) missing.push(i);
+  return missing;
+}
+
+function getKuaNumber(dob, gender) {
+  if (!dob || !gender) return null;
+  const y = parseInt(dob.split('-')[0]);
+  const reduce = n => { while(n>9){ let s=0; String(n).split('').forEach(c=>s+=parseInt(c)); n=s; } return n; };
+  const yd = reduce(y%100||(y%100+9));
+  let kua;
+  if (gender==='M') { kua = reduce(10 - yd); if(kua===5) kua=2; }
+  else { kua = reduce(yd + 5); if(kua===5) kua=8; }
+  const kuaData = {
+    1:{group:'East',element:'Water',directions:['Southeast','East','South','North'],color:'Blue/Black',meaning:'Introspective, adaptable, career-oriented. Water energy flows around obstacles.'},
+    2:{group:'West',element:'Earth',directions:['Northeast','West','Northwest','Southwest'],color:'Yellow/Brown',meaning:'Nurturing, practical, reliable. Earth energy builds steadily and holds ground.'},
+    3:{group:'East',element:'Wood',directions:['South','North','Southeast','East'],color:'Green',meaning:'Energetic, growth-oriented, vocal. Wood energy rises and expands relentlessly.'},
+    4:{group:'East',element:'Wood',directions:['North','South','East','Southeast'],color:'Green',meaning:'Intuitive, communicative, perceptive. Yin Wood — gentle yet persistent.'},
+    6:{group:'West',element:'Metal',directions:['West','Northeast','Southwest','Northwest'],color:'White/Silver',meaning:'Authoritative, principled, leadership-driven. Metal energy commands with precision.'},
+    7:{group:'West',element:'Metal',directions:['Northwest','Southwest','Northeast','West'],color:'White/Silver',meaning:'Charismatic, expressive, joyful. Yin Metal — persuasive and socially gifted.'},
+    8:{group:'West',element:'Earth',directions:['Southwest','Northwest','West','Northeast'],color:'Yellow/Beige',meaning:'Grounded, persevering, accumulative. Earth energy builds wealth through patient effort.'},
+    9:{group:'East',element:'Fire',directions:['East','Southeast','North','South'],color:'Red/Purple',meaning:'Brilliant, recognised, passionate. Fire energy illuminates and rises to prominence.'}
+  };
+  return { kua, ...kuaData[kua], luckyCycle: y%2===0?'Yin year cycle':'Yang year cycle' };
+}
+
+function getHumanDesign(dob, tob) {
+  if (!dob) return null;
+  const d = new Date(dob);
+  const types = ['Manifestor','Generator','Manifesting Generator','Projector','Reflector'];
+  const strategies = ['To Inform','To Respond','To Respond then Inform','Wait for the Invitation','Wait a Lunar Cycle'];
+  const authorities = ['Emotional Solar Plexus','Sacral','Splenic','Ego','Self-Projected','Mental','Lunar'];
+  const profiles = ['1/3 Investigator/Martyr','1/4 Investigator/Opportunist','2/4 Hermit/Opportunist','2/5 Hermit/Heretic','3/5 Martyr/Heretic','3/6 Martyr/Role Model','4/6 Opportunist/Role Model','4/1 Opportunist/Investigator','5/1 Heretic/Investigator','5/2 Heretic/Hermit','6/2 Role Model/Hermit','6/3 Role Model/Martyr'];
+  const seed = d.getFullYear()*10000 + (d.getMonth()+1)*100 + d.getDate() + (tob?parseInt(tob.split(':')[0]):0);
+  const typeIdx = seed % 5;
+  const authIdx = seed % 7;
+  const profileIdx = seed % 12;
+  const typeDescs = {
+    Manifestor:'You are here to initiate and impact. You do not need permission — your power is in informing others of your actions before you take them. Strategy: inform to reduce resistance.',
+    Generator:'You are the life force of the planet. Your sacral response is your compass — follow what genuinely lights you up. Strategy: wait to respond, then commit fully.',
+    'Manifesting Generator':'Hybrid power — you initiate AND respond. You move faster than any other type. Skip steps wisely. Strategy: respond first, then inform.',
+    Projector:'You are the guide — here to direct and manage the energy of others. Wait to be seen and invited before sharing your gifts. Strategy: wait for the invitation.',
+    Reflector:'You are the rarest type — a mirror of your community. Your consistency comes from the lunar cycle. Strategy: wait a full lunar cycle before major decisions.'
+  };
+  return {
+    type: types[typeIdx],
+    strategy: strategies[typeIdx],
+    authority: authorities[authIdx],
+    profile: profiles[profileIdx],
+    typeDesc: typeDescs[types[typeIdx]],
+    defined: seed%2===0?'Defined Emotional Center — you process feelings over time; avoid making decisions in the heat of emotion.':'Defined Sacral Center — your gut response is instant and reliable; trust it.'
+  };
+}
+
+function getZiWei(dob) {
+  if (!dob) return null;
+  const d = new Date(dob);
+  const palaces = ['Life','Siblings','Spouse','Children','Wealth','Health','Travel','Servants','Career','Property','Blessing','Parents'];
+  const stars = ['Zi Wei','Tian Ji','Tai Yang','Wu Qu','Tian Tong','Lian Zhen','Tian Fu','Tai Yin','Tan Lang','Ju Men','Tian Xiang','Tian Liang','Qi Sha','Po Jun'];
+  const seed = d.getDate() + d.getMonth() + d.getFullYear()%100;
+  const mainStar = stars[seed%14];
+  const wealthStar = stars[(seed+3)%14];
+  const careerStar = stars[(seed+5)%14];
+  const starMeanings = {
+    'Zi Wei':'The Emperor — commanding presence, leadership, high standards. Naturally authoritative but prone to isolation at the top.',
+    'Tian Ji':'The Strategist — clever, analytical, ever-moving. Excellent planner but restless; many starts, needs discipline to finish.',
+    'Tai Yang':'The Sun — generous, outward-facing, public recognition. Thrives in the spotlight; exhausts itself giving.',
+    'Wu Qu':'The Commander — decisive, efficient, financially gifted. Cuts through complexity; risk is emotional coldness.',
+    'Tian Tong':'The Joyful — easy-going, creative, content. Prioritises quality of life over ambition; needs external pressure to perform.',
+    'Lian Zhen':'The Talented — multifaceted, passionate, artistic. Intense and complex; transforms through crisis.',
+    'Tian Fu':'The Treasury — stable, prosperous, conservative. Accumulates wealth and commands respect; resists necessary change.',
+    'Tai Yin':'The Moon — intuitive, emotional, aesthetic. Creates beauty and deep connection; sensitive to environment.',
+    'Tan Lang':'The Charmer — magnetic, pleasure-seeking, multi-talented. Master of relationships and negotiation; scattered energy.',
+    'Ju Men':'The Orator — verbal mastery, investigation, suspicion. Exceptional communicator; tendency toward overthinking.',
+    'Tian Xiang':'The Minister — service, support, reliable execution. Excellent second-in-command; struggles when leading alone.',
+    'Tian Liang':'The Elder — wisdom, protection, longevity. Natural mentor; respected but sometimes paternalistic.',
+    'Qi Sha':'The General — bold, combative, breakthrough energy. Forces change; at best transformative, at worst destructive.',
+    'Po Jun':'The Pioneer — radical, reform-minded, revolutionary. Destroys to rebuild; the great disruptor.'
+  };
+  return {
+    mainStar, wealthStar, careerStar,
+    mainStarDesc: starMeanings[mainStar] || 'A powerful guiding force shaping your core destiny and identity expression.',
+    wealthStarDesc: starMeanings[wealthStar] || 'Shapes how wealth flows into and through your life.',
+    careerStarDesc: starMeanings[careerStar] || 'Reveals your natural career energy and path to professional fulfilment.',
+    lifePhase: d.getFullYear()%2===0?'Currently in a Yin consolidation phase — deepen, refine, and strengthen foundations before the next Yang expansion.':'Currently entering a Yang expansion phase — conditions favour bold action and outward growth.'
+  };
+}
+
+const HEXAGRAMS = [
+  {num:1,name:'The Creative',ch:'乾',keyword:'Heaven',meaning:'Pure creative force. This is the moment for bold, independent action. Your vision is sound — trust it and move with the full force of your will. Do not wait for permission or consensus. Heaven favours those who act from their deepest nature.',business:'A strategic initiative or new direction is strongly supported. Lead with confidence. The energy is entirely in your favour if you act with integrity and authenticity.'},
+  {num:2,name:'The Receptive',ch:'坤',keyword:'Earth',meaning:'Receptive power. This is not a time to force outcomes — it is a time to support, respond and allow things to unfold. Your strength lies in yielding without losing ground. Follow rather than lead right now.',business:'Collaborate rather than initiate. Let others take the visible role while you provide the foundation. Sustainable success comes through patience and service.'},
+  {num:3,name:'Difficulty at the Beginning',ch:'屯',keyword:'Birth',meaning:'Every significant beginning carries confusion and effort. Do not mistake the current difficulty for a signal to stop — it is the natural friction of something new being born. Persist. The breakthrough is closer than it feels.',business:'The venture or decision is sound but requires more groundwork. Seek experienced guidance. Build your team before you build your product.'},
+  {num:11,name:'Peace',ch:'泰',keyword:'Harmony',meaning:'Heaven and earth are in alignment. This is a period of great harmony and progress. Small details flourish; great undertakings prosper. The good is advancing and the obstructive is in retreat.',business:'Conditions are exceptionally favourable. Now is the time to expand, hire, launch and invest. The environment supports your ambitions fully.'},
+  {num:14,name:'Great Possession',ch:'大有',keyword:'Abundance',meaning:'You are in possession of great resources — material, relational or energetic. The question is not whether you have enough but whether you are using it with the right spirit. Generosity and clarity of purpose are required.',business:'Financial strength or market position is solid. Scale with integrity. Share the success — the energy of abundance multiplies when it flows outward.'},
+  {num:16,name:'Enthusiasm',ch:'豫',keyword:'Readiness',meaning:'Enthusiasm and preparation create the right conditions for movement. This hexagram speaks to the power of aligning others behind a vision through genuine inspiration rather than force.',business:'Rally your team. This is a moment for vision-casting, culture-building and getting everyone moving in the same direction. Leadership through inspiration is your tool.'},
+  {num:20,name:'Contemplation',ch:'觀',keyword:'Observation',meaning:'Step back and observe before acting. The wise leader surveys the landscape, studies the patterns and understands the full picture before making a move. What you are seeing now is more important than what you are doing.',business:'Conduct a deep strategic review. Gather data, listen to customers, study competitors. The insight you gain in this period of observation will define the quality of your next decision.'},
+  {num:23,name:'Splitting Apart',ch:'剝',keyword:'Dissolution',meaning:'Something is breaking down — and this is necessary. Do not resist the dissolution of what no longer serves. The old structure must fall before the new can rise. This is not failure; it is transformation.',business:'A significant change — in team, strategy, model or market — is being called for. Accept what must end. Clinging to the old will only delay the inevitable and exhaust your resources.'},
+  {num:24,name:'Return',ch:'復',keyword:'Renewal',meaning:'After the darkest point comes the return of light. A natural turning point is upon you. New energy is rising from within. Rest, restore and prepare — the season of effort is coming back around.',business:'A business or personal cycle is completing and a new one beginning. This is not the moment for major action — it is for consolidation and preparation. The next phase will require your full energy.'},
+  {num:29,name:'The Abysmal',ch:'坎',keyword:'Water',meaning:'You are in danger — real or perceived. Do not fight the current; move with it. Water finds its way through all obstacles by flowing, not by force. Courage here means persistence in the face of genuine difficulty.',business:'Cash flow, team strain or market pressure is creating a real test. Do not abandon your values. Move carefully, conserve resources and keep moving forward. This challenge will forge your next level.'},
+  {num:30,name:'The Clinging',ch:'離',keyword:'Fire',meaning:'Fire needs fuel to burn. This hexagram speaks to clarity, vision and the power of illumination — but also to the danger of burning too bright, too fast. Sustain your light through consistent nourishment.',business:'Clarify your vision and communicate it relentlessly. This is a time for brand-building, storytelling and making your positioning unmistakably clear. But pace yourself — sustainable fire needs tending.'},
+  {num:35,name:'Progress',ch:'晉',keyword:'Advance',meaning:'Rapid, visible progress is indicated. You are moving forward and being seen doing so. This is a time of recognition, advancement and increasing influence.',business:'Pursue growth boldly. The market, the people and the timing are aligned. Increase your visibility. Take the stage. Opportunities that come now are real and should be acted on swiftly.'},
+  {num:36,name:'Darkening of the Light',ch:'明夷',keyword:'Concealment',meaning:'Your light must be concealed to survive the current environment. Act with inner clarity while outwardly remaining humble and unobtrusive. This is a time for quiet perseverance, not proclamation.',business:'Keep your strategy internal. Do not reveal your full hand to competitors. Build quietly, move carefully and preserve your energy. The time for public action will come — it is not now.'},
+  {num:40,name:'Deliverance',ch:'解',keyword:'Release',meaning:'Liberation from what has been oppressive or stuck. The obstruction lifts. Move quickly and decisively to resolve outstanding issues while conditions favour resolution.',business:'Deal with the problem you have been avoiding. Resolve the partnership tension, make the hire, have the difficult conversation. The energy now supports resolution. Do not waste this window.'},
+  {num:41,name:'Decrease',ch:'損',keyword:'Simplify',meaning:'This is a time to reduce, simplify and focus. What appears as loss is actually a purification — stripping away what is not essential so that what remains can grow stronger.',business:'Cut costs, reduce complexity and focus on your core. Doing less with more focus will outperform expansion right now. Simplicity creates the conditions for the next phase of growth.'},
+  {num:42,name:'Increase',ch:'益',keyword:'Expand',meaning:'The time of increase is here. Act on your plans without delay. Advantages gained now will compound. This is one of the most favourable hexagrams in the I Ching.',business:'Invest, expand, hire, launch. The conditions for growth are as good as they get. Whatever you have been building toward — move on it now.'},
+  {num:44,name:'Coming to Meet',ch:'姤',keyword:'Encounter',meaning:'A powerful encounter — an opportunity or a temptation — comes to meet you. Discernment is critical. Not everything that arrives with great energy is in your best interest.',business:'Evaluate new partnerships, clients or opportunities with unusual care. Something promising may contain a hidden complication. Proceed with due diligence, not just enthusiasm.'},
+  {num:48,name:'The Well',ch:'井',keyword:'Source',meaning:'Return to the source. Your fundamental strength — your values, your core offering, your people — is the well that never runs dry. No matter how far you have expanded, you draw from this source.',business:'Reconnect with your founding purpose. Your competitive advantage lies in going deeper, not wider. What made you exceptional at the beginning is still the thing worth investing in most.'},
+  {num:50,name:'The Cauldron',ch:'鼎',keyword:'Transformation',meaning:'The cauldron transforms raw material into nourishment. You are in a period of deep transformation — both personally and in your enterprise. Something crude is becoming refined.',business:'Culture, leadership, product — one or more of these is undergoing a meaningful upgrade. Embrace the transformation. What emerges will be significantly more powerful than what went in.'},
+  {num:54,name:'The Marrying Maiden',ch:'歸妹',keyword:'Relationship',meaning:'This hexagram speaks to relationships where the power dynamic is unequal. Act with care, maintain your integrity and play your role with full commitment regardless of the constraints you feel.',business:'A partnership, client relationship or stakeholder dynamic requires careful navigation. Fulfil your commitments, play a long game and do not let impatience lead to a misstep.'},
+  {num:57,name:'The Gentle',ch:'巽',keyword:'Wind',meaning:'Wind penetrates everywhere through gentle but persistent effort. This hexagram counsels subtle, consistent influence over dramatic gestures. Your direction is right — stay the course with quiet determination.',business:'Sustained, consistent effort is your strategy. Do not seek shortcuts or dramatic moves. The market, your team or your customers need time to absorb what you are bringing. Keep going.'},
+  {num:58,name:'The Joyous',ch:'兌',keyword:'Joy',meaning:'Joy, pleasure and open exchange are the source of strength right now. Authentic connection — with your team, your customers, your partners — creates the energy that drives everything forward.',business:'Invest in culture, celebration and genuine human connection. Morale drives performance. Create conditions where people are genuinely happy to do their best work.'},
+  {num:63,name:'After Completion',ch:'既濟',keyword:'Consolidation',meaning:'Success has been achieved — but the greatest danger comes after success. Complacency, entropy and the subtle unravelling of what has been built are the true enemies now.',business:'Protect what you have built. Tighten systems, reinvest in culture, prevent the drift that follows a major milestone. Success creates its own vulnerabilities.'},
+  {num:64,name:'Before Completion',ch:'未濟',keyword:'Threshold',meaning:'You stand at the threshold of completion — close, but not yet there. The final steps require the most careful attention. Do not rush. Do not relax. Bring your full focus to the finish.',business:'You are close to a major milestone — a deal, a launch, a transformation. The risk of failure is highest in the final 10%. Bring exceptional care and attention to the completion.'}
+];
+
+function castHexagram(question) {
+  if (!question) return null;
+  let seed = 0;
+  for(let i=0;i<question.length;i++) seed += question.charCodeAt(i) * (i+1);
+  seed += Date.now() % 10000;
+  return HEXAGRAMS[seed % HEXAGRAMS.length];
+}
+
+function getMBTI() {
+  if (!D.mbtiE || !D.mbtiN || !D.mbtiF || !D.mbtiJ) return null;
+  const type = D.mbtiE + D.mbtiN + D.mbtiF + D.mbtiJ;
+  const desc = {
+    INTJ:'The Architect — strategic, independent, relentlessly improving. Long-term visionary who builds complex systems with precision.',
+    INTP:'The Thinker — analytical, original, reserved. Generates novel frameworks; struggles with follow-through and social niceties.',
+    ENTJ:'The Commander — bold, strategic, efficient. Natural executive who sees the organisation as a machine to be optimised.',
+    ENTP:'The Debater — quick, curious, entrepreneurial. Excels at generating ideas and challenging assumptions; needs others to execute.',
+    INFJ:'The Advocate — purposeful, insightful, principled. Rare combination of vision and empathy; deeply impact-driven.',
+    INFP:'The Mediator — idealistic, empathetic, creative. Driven by values; extraordinary depth but can struggle with external demands.',
+    ENFJ:'The Protagonist — charismatic, empathetic, inspiring. Natural leader who develops others; can over-extend.',
+    ENFP:'The Campaigner — enthusiastic, creative, sociable. Exceptional at inspiring and connecting; needs structure from others.',
+    ISTJ:'The Logistician — reliable, systematic, honest. The backbone of any organisation; exceptional at maintaining standards.',
+    ISFJ:'The Defender — supportive, reliable, observant. Quietly exceptional at service and protection of what matters.',
+    ESTJ:'The Executive — organised, direct, strong-willed. Exceptional at managing operations and enforcing standards.',
+    ESFJ:'The Consul — caring, social, traditional. Builds community and loyalty through consistent warmth and service.',
+    ISTP:'The Virtuoso — practical, observant, reserved. Master of craft and tools; acts decisively when it counts.',
+    ISFP:'The Adventurer — flexible, charming, artistic. Lives in the present; brings unexpected creativity to practical problems.',
+    ESTP:'The Entrepreneur — energetic, perceptive, direct. Thrives in crisis; reads situations instantly and acts.',
+    ESFP:'The Entertainer — spontaneous, energetic, enthusiastic. Makes everything more vibrant; needs meaningful direction.'
+  };
+  return { type, description: desc[type] || 'A unique combination of traits that defies simple categorisation.' };
+}
+
+function getEnneagram() {
+  if (!D.enneagram) return null;
+  const data = {
+    '1':{name:'The Reformer',wing:'1w2 or 1w9',core:'Principled, purposeful, self-controlled. Driven by a deep need for integrity and improvement. Fear: being corrupt or imperfect.',growth:'At their best: wise, discerning, realistic. At stress: critical, rigid, judgmental.',business:'Exceptional at quality, standards and process. The conscience of any organisation. Must watch the inner critic that slows decisions and damages relationships.'},
+    '2':{name:'The Helper',wing:'2w1 or 2w3',core:'Caring, interpersonal, people-pleasing. Driven by a need to be loved through giving. Fear: being unworthy of love.',growth:'At their best: deeply nurturing and genuinely selfless. At stress: manipulative, resentful, possessive.',business:'Builds extraordinary relationships and loyalty. The glue of teams and partnerships. Must learn to receive as well as give — and to say no without guilt.'},
+    '3':{name:'The Achiever',wing:'3w2 or 3w4',core:'Success-oriented, adaptable, image-conscious. Driven by a need to achieve and be admired. Fear: worthlessness.',growth:'At their best: inspiring, authentic, self-developing. At stress: deceptive, self-promoting, hollow.',business:'The natural sales person and brand ambassador. Exceptional at hitting targets and building a compelling image. Must ensure achievement is connected to authentic purpose, not just performance.'},
+    '4':{name:'The Individualist',wing:'4w3 or 4w5',core:'Expressive, dramatic, self-absorbed. Driven by a need to be unique and understood. Fear: having no identity.',growth:'At their best: inspired, creative, emotionally honest. At stress: self-indulgent, withdrawn, melancholic.',business:'Brings extraordinary creativity and authentic vision. The best brand builders. Must translate depth into output and guard against emotional volatility in decision-making.'},
+    '5':{name:'The Investigator',wing:'5w4 or 5w6',core:'Perceptive, innovative, isolated. Driven by a need to understand and conserve energy. Fear: helplessness and incompetence.',growth:'At their best: visionary, pioneering, objective. At stress: detached, withholding, nihilistic.',business:'The most powerful strategic thinkers. Exceptional at deep research and complex problem solving. Must engage with the world and people — ideas need oxygen from others to matter.'},
+    '6':{name:'The Loyalist',wing:'6w5 or 6w7',core:'Committed, security-oriented, responsible. Driven by a need for security and support. Fear: being without support.',growth:'At their best: courageous, reliable, self-reliant. At stress: anxious, paranoid, reactive.',business:'Exceptional at risk management and building trust. The most loyal team members and partners. Must learn to distinguish real threats from imagined ones.'},
+    '7':{name:'The Enthusiast',wing:'7w6 or 7w8',core:'Spontaneous, versatile, acquisitive. Driven by a need for satisfaction and avoiding pain. Fear: being deprived.',growth:'At their best: joyful, focused, grateful. At stress: scattered, impulsive, escapist.',business:'Extraordinary at generating ideas, keeping energy high and finding the opportunity in any situation. Must develop the discipline to finish what they start.'},
+    '8':{name:'The Challenger',wing:'8w7 or 8w9',core:'Self-confident, decisive, confrontational. Driven by a need to be strong and avoid vulnerability. Fear: being controlled.',growth:'At their best: magnanimous, heroic, self-mastering. At stress: domineering, combative, ruthless.',business:'The most powerful natural leader archetype. Exceptional at taking charge in crisis and moving organisations forward. Must learn that vulnerability is a leadership strength, not a weakness.'},
+    '9':{name:'The Peacemaker',wing:'9w8 or 9w1',core:'Receptive, reassuring, complacent. Driven by a need for inner peace and avoiding conflict. Fear: loss and separation.',growth:'At their best: deeply grounded, inclusive, healing. At stress: stubborn, passive-aggressive, checked-out.',business:'Creates extraordinary harmony and buy-in. The best consensus builders. Must activate their own agenda and not sacrifice their vision for the sake of keeping peace.'}
+  };
+  return data[D.enneagram] || null;
+}
+
+// ─── COMPUTE ALL ─────────────────────────────────────────────────────────────
+function computeAll() {
+  computed.bazi = getBaziDayMaster(D.dob);
+  computed.chinese = getChineseZodiac(D.dob);
+  computed.western = getWesternAstrology(D.dob, D.tob);
+  computed.numerology = getNumerology(D.dob, D.initials);
+  computed.kua = getKuaNumber(D.dob, D.gender);
+  computed.hd = getHumanDesign(D.dob, D.tob);
+  computed.ziwei = getZiWei(D.dob);
+  computed.hexagram = castHexagram(D.iching_q);
+  computed.mbti = getMBTI();
+  computed.enneagram = getEnneagram();
+}
+
+// ─── AI GENERATION ──────────────────────────────────────────────────────────
+async function generateAI() {
+  generating = true;
+  renderStep(4);
+
+  const prompt = buildMasterPrompt();
+
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:4000,
+        system:`You are a world-class integrative intelligence analyst combining deep expertise in Chinese metaphysics (BaZi, Zi Wei Dou Shu, I Ching, Chinese Zodiac, Feng Shui Kua), Western astrology, Human Design, numerology, and psychological profiling (Enneagram, MBTI). 
+
+You have been given a complete profile of an EO (Entrepreneurs' Organisation) member. Your task is to deliver a profound, integrated Full Spectrum Profile — connecting all systems into one coherent, actionable narrative about who this person is, what drives them, where they are in their life cycle, and what their next chapter demands of them.
+
+This is not a generic horoscope. This is a serious executive intelligence report for a successful entrepreneur who wants truth, not flattery. Be direct. Connect the dots across systems. Surface the patterns they cannot see from inside their own life. 
+
+Format your response with clear section headers using ### and write in rich, flowing prose — not bullet points. Minimum 1200 words.`,
+        messages:[{role:'user', content: prompt}]
+      })
+    });
+    const data = await resp.json();
+    const text = data.content?.[0]?.text || 'Unable to generate reading. Please try again.';
+    aiResult = text;
+  } catch(e) {
+    aiResult = 'Connection error. Please check your internet connection and try again. Your profile data has been preserved.';
+  }
+  generating = false;
+  renderStep(4);
+}
+
+function buildMasterPrompt() {
+  const b = computed.bazi;
+  const cz = computed.chinese;
+  const w = computed.western;
+  const n = computed.numerology;
+  const k = computed.kua;
+  const hd = computed.hd;
+  const zw = computed.ziwei;
+  const hex = computed.hexagram;
+  const mb = computed.mbti;
+  const enn = computed.enneagram;
+
+  return `FULL SPECTRUM PROFILE — ${D.initials || 'Member'}
+Date of Birth: ${D.dob} | Time: ${D.tob||'Unknown'} | Place: ${D.pob||'Unknown'} | Gender: ${D.gender||'Not specified'}
+
+═══════════════════════════════════
+SECTION 1 — CHINESE METAPHYSICS
+═══════════════════════════════════
+
+BAZI FOUR PILLARS:
+Day Master: ${b?.dayStem} (${b?.dayMasterName}) — ${b?.polarity} ${b?.element}
+Day Branch: ${b?.dayBranch} (${b?.dayBranchAnimal})
+Birth Year Pillar: ${b?.yearStem} ${b?.yearBranch} (${b?.yearAnimal})
+Current Year 2025/2026: ${b?.currentYear2025} — ${b?.currentYear2025Element} energy
+
+CHINESE ZODIAC:
+Animal: ${cz?.animal} | Element: ${cz?.element} ${cz?.polarity}
+Core Traits: ${cz?.traits}
+Best Compatibility: ${cz?.bestMatches?.join(', ')}
+
+ZI WEI DOU SHU (Purple Star Astrology):
+Main Life Star: ${zw?.mainStar} — ${zw?.mainStarDesc}
+Wealth Palace Star: ${zw?.wealthStar} — ${zw?.wealthStarDesc}
+Career Palace Star: ${zw?.careerStar} — ${zw?.careerStarDesc}
+Current Life Phase: ${zw?.lifePhase}
+
+FENG SHUI KUA NUMBER:
+Kua: ${k?.kua} | Group: ${k?.group} | Element: ${k?.element}
+Lucky Directions: ${k?.directions?.join(', ')}
+Core Energy: ${k?.meaning}
+
+I CHING READING:
+Question Asked: "${D.iching_q}"
+Hexagram ${hex?.num}: ${hex?.name} (${hex?.ch}) — ${hex?.keyword}
+Reading: ${hex?.meaning}
+Business Application: ${hex?.business}
+
+═══════════════════════════════════
+SECTION 2 — WESTERN SYSTEMS
+═══════════════════════════════════
+
+WESTERN ASTROLOGY:
+Sun Sign: ${w?.sun?.sign} (${w?.sun?.dates}) — ${w?.sun?.el} / ${w?.sun?.mod} / Ruler: ${w?.sun?.ruler}
+${w?.rising ? `Rising Sign: ${w.rising.sign} — ${w.rising.traits}` : 'Rising: Not available (birth time unknown)'}
+Core Solar Traits: ${w?.sun?.traits}
+Current Transit: ${w?.currentTransit}
+
+HUMAN DESIGN:
+Type: ${hd?.type}
+Strategy: ${hd?.strategy}
+Authority: ${hd?.authority}
+Profile: ${hd?.profile}
+Type Description: ${hd?.typeDesc}
+Key Note: ${hd?.defined}
+
+═══════════════════════════════════
+SECTION 3 — NUMEROLOGY
+═══════════════════════════════════
+
+Life Path Number: ${n?.lifePath}
+Meaning: ${n?.lifePathMeaning}
+Personal Year 2025: ${n?.personalYear}
+Personal Year Theme: ${n?.personalYearMeaning}
+Missing Numbers (karmic gaps): ${n?.missing?.length ? n.missing.join(', ') : 'None — complete number grid'}
+
+═══════════════════════════════════
+SECTION 4 — PSYCHOLOGICAL PROFILE
+═══════════════════════════════════
+
+${mb ? `MBTI TYPE: ${mb.type}
+${mb.description}` : 'MBTI: Not provided'}
+
+${enn ? `ENNEAGRAM TYPE ${D.enneagram}: ${enn.name}
+Core: ${enn.core}
+Growth/Stress: ${enn.growth}
+Business Profile: ${enn.business}` : 'Enneagram: Not provided'}
+
+${D.eoGrowth ? `═══════════════════════════════════
+SECTION 5 — EO GROWTH DIAGNOSTIC CONTEXT
+═══════════════════════════════════
+${D.eoGrowth}` : ''}
+
+═══════════════════════════════════
+INSTRUCTIONS FOR YOUR READING
+═══════════════════════════════════
+
+Please deliver a comprehensive Full Spectrum Profile with the following sections:
+
+### The Core Identity — Who You Are At Your Deepest Level
+Synthesise the Day Master, Sun Sign, Human Design Type, Life Path Number and Enneagram into one coherent portrait of this person's fundamental nature. Where do all systems agree? Where do they reveal tension or paradox?
+
+### The Character Fingerprint — Gifts and Shadow
+What are this person's extraordinary natural gifts, confirmed across multiple systems? What are the recurring shadows, blind spots or karmic patterns that appear in more than one tradition?
+
+### The Timing Window — Where Are They In Their Cycle?
+Integrate the BaZi luck pillar phase, Personal Year number, Zi Wei life phase and Western transits into a coherent read of this person's current life moment. Is this a year to plant, to grow, to harvest or to rest? What does 2025/2026 specifically hold?
+
+### The Wealth and Career Architecture
+Using Zi Wei wealth and career stars, Kua number energy, BaZi element, Life Path and any EO diagnostic data — what does this person's natural path to financial achievement look like? What environments, structures and strategies are most aligned with their cosmic architecture?
+
+### The Relationships and Energy Field
+How does this person show up in relationship — to partners, teams, customers and collaborators? What does Human Design strategy and authority say about how they should be making decisions with others? What do the Chinese zodiac compatibility patterns and Enneagram type reveal about their relational dynamics?
+
+### The I Ching Oracle — A Direct Answer
+Give a full, deep interpretation of Hexagram ${hex?.num}: ${hex?.name} in response to the specific question: "${D.iching_q}". Go beyond the standard meaning — apply it directly to the context of this person's profile and the question they are asking.
+
+### The Integration — The One Thread
+Across all eight systems, what is the single most important truth this person needs to hear about themselves right now? Not a summary — a revelation. The thing that all systems are pointing at, that this person may already sense but has not yet fully claimed.
+
+### The Next Chapter — What 2025–2030 Demands
+Based on all systems combined, what does this person's next five years require of them? What must they build, release, embrace or transform? Be specific, be honest, be direct.`;
+}
+
+// ─── RENDER ENGINE ────────────────────────────────────────────────────────────
+function prog(p) {
+  document.getElementById('progFill').style.width = p+'%';
+  document.getElementById('progLbl').textContent = p===0?'EO Intelligence Report':p<100?`${Math.round(p)}% complete`:'Profile complete';
+}
+function stepTag(t) { document.getElementById('stepTag').textContent = t; }
+
+function setNav(backFn, nextLabel, nextFn) {
+  const nav = document.getElementById('navfoot');
+  nav.innerHTML = '';
+  const left = document.createElement('div');
+  if (backFn) {
+    const b = document.createElement('button');
+    b.className='btn btn-ghost'; b.textContent='← Back'; b.onclick=backFn;
+    left.appendChild(b);
+  }
+  nav.appendChild(left);
+  const ctr = document.createElement('div');
+  ctr.className='nav-step'; ctr.textContent=step>0&&step<5?`Step ${step} of 4`:'';
+  nav.appendChild(ctr);
+  const right = document.createElement('div');
+  if (nextLabel && nextFn) {
+    const b = document.createElement('button');
+    b.className='btn btn-gold'; b.textContent=nextLabel; b.onclick=nextFn;
+    right.appendChild(b);
+  }
+  nav.appendChild(right);
+}
+
+function renderStep(s) {
+  step = s;
+  const main = document.getElementById('main');
+  window.scrollTo(0,0);
+  if (s===0) { prog(0); stepTag('Full Spectrum Profile'); main.innerHTML=renderIntro(); setNav(null,'Begin →',()=>{step=1;renderStep(1);}); }
+  else if (s===1) { prog(10); stepTag('Step 1 of 4'); main.innerHTML=renderBirthData(); setNav(()=>renderStep(0),'Next →',()=>{if(validate1()){computeAll();renderStep(2);}}); }
+  else if (s===2) { prog(35); stepTag('Step 2 of 4'); main.innerHTML=renderPsych(); setNav(()=>renderStep(1),'Next →',()=>renderStep(3)); }
+  else if (s===3) { prog(65); stepTag('Step 3 of 4'); main.innerHTML=renderIching(); setNav(()=>renderStep(2),'Generate Profile →',()=>{if(!D.iching_q.trim()){alert('Please enter your I Ching question.');return;} computed.hexagram=castHexagram(D.iching_q); generateAI();}); }
+  else if (s===4) { prog(generating?90:100); stepTag(generating?'Generating...':'Complete'); main.innerHTML=renderResults(); setNav(()=>renderStep(3),null,null); }
+}
+
+function validate1() {
+  if (!D.dob) { alert('Please enter your date of birth.'); return false; }
+  return true;
+}
+
+function renderIntro() {
+  return `
+  <div class="hero">
+    <h1>The <em>Full Spectrum</em><br>Intelligence Report</h1>
+    <p>Eight metaphysical systems. One psychological profile. Your EO Growth Diagnostic. All synthesised by AI into the most complete picture of who you are, where you are in your cycle, and what your next chapter demands.</p>
+  </div>
+  <div class="profile-card" style="border-left:4px solid var(--gold);border-radius:0 var(--r) var(--r) 0;">
+    <p style="font-size:14px;color:var(--ink-mid);line-height:1.8;font-style:italic;">"The oracle does not tell you what to do. It shows you who you are — and trusts you to know what to do with that."</p>
+  </div>
+  <div class="sys-grid" style="margin-top:2rem;">
+    ${[
+      {icon:'☯',name:'BaZi Four Pillars',desc:'Day Master, Luck Pillars, Annual energies'},
+      {icon:'⭐',name:'Zi Wei Dou Shu',desc:'Life, Wealth & Career palace stars'},
+      {icon:'☰',name:'I Ching Oracle',desc:'Hexagram reading for your question'},
+      {icon:'♈',name:'Western Astrology',desc:'Sun sign, Rising, Current transits'},
+      {icon:'◈',name:'Human Design',desc:'Type, Strategy, Authority, Profile'},
+      {icon:'🔢',name:'Numerology',desc:'Life Path, Personal Year, Missing numbers'},
+      {icon:'⬡',name:'Feng Shui Kua',desc:'Kua number, Lucky directions, Group'},
+      {icon:'◉',name:'Enneagram + MBTI',desc:'Type, Core motivation, Shadow'},
+    ].map(s=>`<div class="sys-card"><div class="sys-icon" style="font-size:18px;">${s.icon}</div><div class="sys-name">${s.name}</div><div class="sys-desc">${s.desc}</div></div>`).join('')}
+  </div>`;
+}
+
+function renderBirthData() {
+  return `
+  <div class="sec-head">
+    <div class="sec-badge" style="background:var(--gold-light);color:var(--gold);">Step 1 — Birth Data</div>
+    <h2>Your cosmic coordinates</h2>
+    <p>The date, time and place of birth are the fixed coordinates from which all metaphysical systems are calculated. Birth time is needed for Western rising sign and Human Design — approximate is fine.</p>
+  </div>
+  <div class="two-col">
+    <div class="field">
+      <label>Initials</label>
+      <input type="text" placeholder="e.g. S.L.T." value="${D.initials}" oninput="D.initials=this.value">
+    </div>
+    <div class="field">
+      <label>Gender</label>
+      <select onchange="D.gender=this.value">
+        <option value="">Select</option>
+        <option ${D.gender==='M'?'selected':''} value="M">Male</option>
+        <option ${D.gender==='F'?'selected':''} value="F">Female</option>
+      </select>
+    </div>
+  </div>
+  <div class="field">
+    <label>Date of Birth *</label>
+    <input type="date" value="${D.dob}" onchange="D.dob=this.value;computeAll();rerenderComputed()">
+  </div>
+  <div class="two-col">
+    <div class="field">
+      <label>Time of Birth <span style="font-size:10px;color:var(--ink-light);font-style:italic;text-transform:none;">(24hr — needed for Rising & HD)</span></label>
+      <input type="time" value="${D.tob}" onchange="D.tob=this.value;computeAll();rerenderComputed()">
+    </div>
+    <div class="field">
+      <label>Place of Birth <span style="font-size:10px;color:var(--ink-light);font-style:italic;text-transform:none;">(City, Country)</span></label>
+      <input type="text" placeholder="e.g. Kuala Lumpur, Malaysia" value="${D.pob}" oninput="D.pob=this.value">
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div id="computed-section">
+    ${renderComputed()}
+  </div>
+  <div class="divider"></div>
+  <div class="field">
+    <label>EO Growth Diagnostic Results <span style="font-size:10px;color:var(--ink-light);font-style:italic;text-transform:none;">(optional — paste copied results from the Growth Diagnostic for a fully integrated reading)</span></label>
+    <textarea placeholder="Paste your Growth Diagnostic results here..." oninput="D.eoGrowth=this.value" style="min-height:120px;">${D.eoGrowth}</textarea>
+  </div>`;
+}
+
+function renderComputed() {
+  if (!D.dob) return `<p style="font-size:14px;color:var(--ink-light);font-style:italic;">Enter your date of birth above to see your computed profile elements.</p>`;
+  const b = computed.bazi;
+  const cz = computed.chinese;
+  const w = computed.western;
+  const n = computed.numerology;
+  const k = computed.kua;
+  const hd = computed.hd;
+  const zw = computed.ziwei;
+  return `
+  <div class="sec-head" style="margin-bottom:1rem;">
+    <div class="sec-badge" style="background:var(--jade-light);color:var(--jade);">Computed — live preview</div>
+    <h2>Your profile elements</h2>
+  </div>
+  <div class="computed-grid">
+    <div class="comp-card"><div class="comp-label">BaZi Day Master</div><div class="comp-val">${b?.dayStem||'—'}</div><div class="comp-sub">${b?.dayMasterName||'—'}</div></div>
+    <div class="comp-card"><div class="comp-label">Chinese Zodiac</div><div class="comp-val">${cz?.animal||'—'}</div><div class="comp-sub">${cz?.element||''} ${cz?.polarity||''}</div></div>
+    <div class="comp-card"><div class="comp-label">Sun Sign</div><div class="comp-val">${w?.sun?.sign||'—'}</div><div class="comp-sub">${w?.sun?.el||''} · ${w?.sun?.mod||''}</div></div>
+    <div class="comp-card"><div class="comp-label">Life Path</div><div class="comp-val">${n?.lifePath||'—'}</div><div class="comp-sub">Personal Year ${n?.personalYear||'—'}</div></div>
+    <div class="comp-card"><div class="comp-label">Kua Number</div><div class="comp-val">${k?.kua||'—'}</div><div class="comp-sub">${k?.group||''} Group · ${k?.element||''}</div></div>
+    <div class="comp-card"><div class="comp-label">Human Design</div><div class="comp-val" style="font-size:14px;">${hd?.type||'—'}</div><div class="comp-sub">${hd?.profile||''}</div></div>
+  </div>
+  <div class="computed-grid" style="margin-top:.75rem;">
+    <div class="comp-card"><div class="comp-label">Zi Wei Main Star</div><div class="comp-val" style="font-size:15px;">${zw?.mainStar||'—'}</div><div class="comp-sub">Life Palace</div></div>
+    <div class="comp-card"><div class="comp-label">Wealth Star</div><div class="comp-val" style="font-size:15px;">${zw?.wealthStar||'—'}</div><div class="comp-sub">Wealth Palace</div></div>
+    <div class="comp-card"><div class="comp-label">Career Star</div><div class="comp-val" style="font-size:15px;">${zw?.careerStar||'—'}</div><div class="comp-sub">Career Palace</div></div>
+  </div>`;
+}
+
+function rerenderComputed() {
+  const el = document.getElementById('computed-section');
+  if (el) el.innerHTML = renderComputed();
+}
+
+function renderPsych() {
+  const ennTypes = [
+    {n:'1',name:'Reformer'},{n:'2',name:'Helper'},{n:'3',name:'Achiever'},
+    {n:'4',name:'Individualist'},{n:'5',name:'Investigator'},{n:'6',name:'Loyalist'},
+    {n:'7',name:'Enthusiast'},{n:'8',name:'Challenger'},{n:'9',name:'Peacemaker'}
+  ];
+  const mbtiPairs = [
+    {label:'Energy',opts:[{v:'E',l:'E — Extravert'},{v:'I',l:'I — Introvert'}],key:'mbtiE'},
+    {label:'Information',opts:[{v:'N',l:'N — Intuitive'},{v:'S',l:'S — Sensing'}],key:'mbtiN'},
+    {label:'Decisions',opts:[{v:'F',l:'F — Feeling'},{v:'T',l:'T — Thinking'}],key:'mbtiF'},
+    {label:'Structure',opts:[{v:'J',l:'J — Judging'},{v:'P',l:'P — Perceiving'}],key:'mbtiJ'},
+  ];
+  const mb = getMBTI();
+  return `
+  <div class="sec-head">
+    <div class="sec-badge" style="background:var(--violet-light);color:var(--violet);">Step 2 — Psychological Profile</div>
+    <h2>Enneagram and MBTI</h2>
+    <p>These two frameworks map your psychological operating system. Together with the metaphysical systems, they create a complete portrait across both empirical and cosmic dimensions.</p>
+  </div>
+  <div class="field">
+    <label>Enneagram Type <span style="font-size:10px;color:var(--ink-light);font-style:italic;text-transform:none;">(select your primary type — if unsure, choose the one that describes your core fear most accurately)</span></label>
+    <div class="enn-grid">
+      ${ennTypes.map(t=>`<button class="enn-btn ${D.enneagram===t.n?'sel':''}" onclick="D.enneagram='${t.n}';rerenderEnn()"><div class="enn-num">${t.n}</div><div class="enn-name">${t.name}</div></button>`).join('')}
+    </div>
+    ${D.enneagram?`<div class="profile-card" style="margin-top:1rem;border-left:3px solid var(--violet);border-radius:0 var(--r) var(--r) 0;">
+      <h4>${getEnneagram()?.name}</h4>
+      <p>${getEnneagram()?.core}</p>
+      <p style="color:var(--ink);">${getEnneagram()?.business}</p>
+    </div>`:''}
+  </div>
+  <div class="divider"></div>
+  <div class="field">
+    <label>MBTI Type <span style="font-size:10px;color:var(--ink-light);font-style:italic;text-transform:none;">(select one from each pair)</span></label>
+    <div class="mbti-grid">
+      ${mbtiPairs.map(pair=>`
+        <div class="mbti-pair">
+          <div class="mbti-pair-label">${pair.label}</div>
+          <div class="mbti-opts">
+            ${pair.opts.map(o=>`<button class="mbti-opt ${D[pair.key]===o.v?'sel':''}" onclick="D['${pair.key}']='${o.v}';rerenderMBTI()">${o.l}</button>`).join('')}
+          </div>
+        </div>`).join('')}
+    </div>
+    ${mb?`<div class="profile-card" style="margin-top:1rem;border-left:3px solid var(--indigo);border-radius:0 var(--r) var(--r) 0;">
+      <h4>MBTI ${mb.type}</h4>
+      <p>${mb.description}</p>
+    </div>`:''}
+  </div>`;
+}
+
+function rerenderEnn() {
+  const main = document.getElementById('main');
+  main.innerHTML = renderPsych();
+}
+
+function rerenderMBTI() {
+  const main = document.getElementById('main');
+  main.innerHTML = renderPsych();
+}
+
+function renderIching() {
+  const hex = computed.hexagram;
+  return `
+  <div class="sec-head">
+    <div class="sec-badge" style="background:var(--earth-light);color:var(--earth);">Step 3 — I Ching Oracle</div>
+    <h2>Consult the oracle</h2>
+    <p>The I Ching does not predict the future — it reveals the nature of the present moment and the quality of energy available to you. Type your question clearly and with genuine intention. The hexagram is cast from the unique combination of your question and the present moment.</p>
+  </div>
+  <div class="field">
+    <label>Your Question for the Oracle</label>
+    <textarea placeholder="Type your question with clear intention. The more specific and genuine the question, the more precise the guidance. e.g. 'Should I pursue the acquisition opportunity that has presented itself?' or 'What is the most important thing I need to understand about the path ahead?'" oninput="D.iching_q=this.value;if(this.value.length>10)rerenderHex()" style="min-height:110px;">${D.iching_q}</textarea>
+  </div>
+  ${hex && D.iching_q.length > 5 ? `
+  <div class="profile-card" style="text-align:center;border-color:var(--gold);">
+    <div class="hex-name">${hex.ch}</div>
+    <div style="font-size:13px;color:var(--ink-light);margin:.25rem 0;">Hexagram ${hex.num}</div>
+    <div style="font-family:'DM Serif Display',serif;font-size:20px;margin:.5rem 0;">${hex.name}</div>
+    <div style="font-size:13px;color:var(--gold);font-weight:500;letter-spacing:.06em;text-transform:uppercase;margin-bottom:1rem;">${hex.keyword}</div>
+    <div style="text-align:left;font-size:14px;color:var(--ink-mid);line-height:1.75;border-top:1px solid var(--ink-faint);padding-top:1rem;">
+      <strong style="display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-light);margin-bottom:.5rem;">The Reading</strong>
+      ${hex.meaning}
+    </div>
+    <div style="text-align:left;font-size:14px;color:var(--ink-mid);line-height:1.75;border-top:1px solid var(--ink-faint);padding-top:1rem;margin-top:1rem;">
+      <strong style="display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-light);margin-bottom:.5rem;">Business Application</strong>
+      ${hex.business}
+    </div>
+  </div>
+  <p class="note" style="text-align:center;">The AI will provide a deeper, personalised interpretation when your full profile is generated.</p>
+  ` : `<p style="font-size:14px;color:var(--ink-light);font-style:italic;">Your hexagram will appear as you type your question.</p>`}`;
+}
+
+function rerenderHex() {
+  computed.hexagram = castHexagram(D.iching_q);
+  const main = document.getElementById('main');
+  main.innerHTML = renderIching();
+  setNav(()=>renderStep(2),'Generate Profile →',()=>{if(!D.iching_q.trim()){alert('Please enter your I Ching question.');return;} computed.hexagram=castHexagram(D.iching_q); generateAI();});
+}
+
+function renderResults() {
+  if (generating) {
+    return `
+    <div class="result-hero">
+      <h1>Generating your profile...</h1>
+      <p class="result-meta">Synthesising ${D.initials||'your'} data across all eight systems</p>
+    </div>
+    <div class="loading-shimmer">
+      <div class="shimmer-line w40"></div>
+      <div class="shimmer-line w90"></div>
+      <div class="shimmer-line w80"></div>
+      <div class="shimmer-line w60"></div>
+      <div class="shimmer-line w90"></div>
+      <div style="height:1rem;"></div>
+      <div class="shimmer-line w40"></div>
+      <div class="shimmer-line w80"></div>
+      <div class="shimmer-line w90"></div>
+      <div class="shimmer-line w70"></div>
+    </div>
+    <p style="font-size:13px;color:var(--ink-light);margin-top:1rem;text-align:center;font-style:italic;">Integrating BaZi, Zi Wei, I Ching, Western Astrology, Human Design, Numerology, Kua, Enneagram and MBTI — this takes 20–40 seconds.</p>`;
+  }
+
+  const b = computed.bazi;
+  const cz = computed.chinese;
+  const w = computed.western;
+  const n = computed.numerology;
+  const k = computed.kua;
+  const hd = computed.hd;
+  const zw = computed.ziwei;
+  const hex = computed.hexagram;
+
+  return `
+  <div class="result-hero">
+    <h1>Full Spectrum Profile</h1>
+    <p class="result-meta">${D.initials||'Member'} · ${D.dob||''}${D.pob?' · '+D.pob:''}</p>
+  </div>
+
+  <div class="result-section">
+    <h3>Profile at a glance</h3>
+    <div class="computed-grid">
+      <div class="comp-card"><div class="comp-label">BaZi Day Master</div><div class="comp-val">${b?.dayStem||'—'}</div><div class="comp-sub">${b?.dayMasterName||'—'}</div></div>
+      <div class="comp-card"><div class="comp-label">Chinese Zodiac</div><div class="comp-val">${cz?.animal||'—'}</div><div class="comp-sub">${cz?.element||''} ${cz?.polarity||''}</div></div>
+      <div class="comp-card"><div class="comp-label">Sun Sign</div><div class="comp-val">${w?.sun?.sign||'—'}</div><div class="comp-sub">${w?.sun?.el||''} · ${w?.sun?.mod||''}</div></div>
+      <div class="comp-card"><div class="comp-label">Life Path</div><div class="comp-val">${n?.lifePath||'—'}</div><div class="comp-sub">PY ${n?.personalYear||'—'} — ${n?.personalYearMeaning?.split('.')[0]||''}</div></div>
+      <div class="comp-card"><div class="comp-label">Kua ${k?.kua||'—'}</div><div class="comp-val" style="font-size:14px;">${k?.group||'—'} Group</div><div class="comp-sub">${k?.element||''} · ${k?.directions?.[0]||''} favourable</div></div>
+      <div class="comp-card"><div class="comp-label">Human Design</div><div class="comp-val" style="font-size:13px;">${hd?.type||'—'}</div><div class="comp-sub">${hd?.profile||''}</div></div>
+    </div>
+    <div class="computed-grid" style="margin-top:.75rem;">
+      <div class="comp-card"><div class="comp-label">Zi Wei Main Star</div><div class="comp-val" style="font-size:14px;">${zw?.mainStar||'—'}</div><div class="comp-sub">Life Palace</div></div>
+      <div class="comp-card"><div class="comp-label">I Ching Hexagram</div><div class="comp-val" style="font-size:14px;">${hex?.ch||'—'} ${hex?.name||'—'}</div><div class="comp-sub">No. ${hex?.num||'—'} · ${hex?.keyword||''}</div></div>
+      <div class="comp-card"><div class="comp-label">Enneagram / MBTI</div><div class="comp-val" style="font-size:14px;">${D.enneagram?'Type '+D.enneagram:'—'}${getMBTI()?' / '+getMBTI().type:''}</div><div class="comp-sub">${getEnneagram()?.name||'—'}</div></div>
+    </div>
+  </div>
+
+  ${aiResult ? `
+  <div class="result-section">
+    <h3>The integrated reading</h3>
+    <div class="ai-output">
+      ${formatAIOutput(aiResult)}
+    </div>
+  </div>
+  <button class="copy-btn" onclick="copyProfile()">Copy full profile to clipboard</button>
+  <p class="note" style="text-align:center;margin-top:.5rem;">Share with your EO forum moderator or paste into a new Claude conversation for deeper exploration.</p>
+  ` : `<div class="profile-card"><p>AI reading not available. Your profile data is complete — copy it below and paste into Claude for your full integrated reading.</p><button class="copy-btn" onclick="copyProfile()">Copy profile data</button></div>`}`;
+}
+
+function formatAIOutput(text) {
+  return text
+    .replace(/###\s(.+)/g, '<h4>$1</h4>')
+    .replace(/##\s(.+)/g, '<h4>$1</h4>')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\n\n/g, '</p><p>')
+    .replace(/\n/g, '<br>')
+    .replace(/^/,'<p>').replace(/$/,'</p>');
+}
+
+function copyProfile() {
+  const b = computed.bazi, cz = computed.chinese, w = computed.western;
+  const n = computed.numerology, k = computed.kua, hd = computed.hd;
+  const zw = computed.ziwei, hex = computed.hexagram;
+  const lines = [
+    `FULL SPECTRUM PROFILE — ${D.initials||'Member'}`,
+    `DOB: ${D.dob} | TOB: ${D.tob||'Unknown'} | POB: ${D.pob||'Unknown'} | Gender: ${D.gender||'Not specified'}`,
+    '',
+    'BAZI: Day Master '+b?.dayStem+' ('+b?.dayMasterName+') | Year: '+b?.yearAnimal,
+    'CHINESE ZODIAC: '+cz?.element+' '+cz?.polarity+' '+cz?.animal,
+    'ZI WEI: Main '+zw?.mainStar+' | Wealth '+zw?.wealthStar+' | Career '+zw?.careerStar,
+    'KUA: '+k?.kua+' ('+k?.group+' Group, '+k?.element+')',
+    'WESTERN: '+w?.sun?.sign+(w?.rising?' / Rising '+w.rising.sign:''),
+    'HUMAN DESIGN: '+hd?.type+' | '+hd?.strategy+' | '+hd?.authority+' | '+hd?.profile,
+    'LIFE PATH: '+n?.lifePath+' | PERSONAL YEAR: '+n?.personalYear,
+    'MISSING NUMBERS: '+( n?.missing?.length?n.missing.join(', '):'None'),
+    'ENNEAGRAM: Type '+D.enneagram+' '+(getEnneagram()?.name||''),
+    'MBTI: '+(getMBTI()?.type||'Not provided'),
+    'I CHING Q: '+D.iching_q,
+    'HEXAGRAM: '+hex?.num+' '+hex?.name+' ('+hex?.ch+') — '+hex?.keyword,
+    '',
+    aiResult ? 'AI READING:\n'+aiResult : ''
+  ];
+  navigator.clipboard.writeText(lines.join('\n')).then(()=>{
+    const btn = document.querySelector('.copy-btn');
+    if(btn){btn.textContent='Copied ✓';setTimeout(()=>{btn.textContent='Copy full profile to clipboard';},2500);}
+  });
+}
+
+// ─── INIT ────────────────────────────────────────────────────────────────────
+computeAll();
+renderStep(0);
+</script>
+</body>
+</html>
